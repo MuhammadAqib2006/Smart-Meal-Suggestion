@@ -1,0 +1,28 @@
+Meal,Precision,Recall,F1-Score,Support
+Paratha with Omelette,0.6366,0.7439,0.6861,285
+Fruit Chaat,0.5882,0.6522,0.6186,46
+Samosa and Pakora,0.5854,0.6261,0.605,115
+Chai with Toast,0.6258,0.5607,0.5915,173
+Halwa Puri Channay,0.5742,0.5855,0.5798,152
+Nihari with Naan,0.6522,0.5172,0.5769,58
+Chicken Biryani,0.4756,0.7228,0.5737,202
+Saag with Makki Roti,0.5044,0.6056,0.5504,284
+Mixed Vegetables with Roti,0.5336,0.5292,0.5314,240
+Dahi Bhallay,0.4748,0.5946,0.528,111
+Chicken Soup,0.5094,0.4576,0.4821,59
+Grilled Chicken Salad,0.4048,0.5152,0.4533,33
+Khichdi,0.4404,0.4444,0.4424,108
+Seekh Kebab Roll,0.35,0.5185,0.4179,27
+Haleem,0.4492,0.3557,0.397,149
+Mutton Pulao,0.5,0.3235,0.3929,34
+Daal Chawal,0.3295,0.4222,0.3701,270
+Chicken Shawarma,0.3085,0.3973,0.3473,146
+Chapli Kebab with Naan,0.36,0.2,0.2571,45
+Chana Chaat,0.3182,0.1373,0.1918,51
+Chicken Tikka with Naan,0.1667,0.1429,0.1538,14
+Chicken Karahi with Roti,0.1429,0.12,0.1304,25
+Bhindi with Roti,0.1228,0.056,0.0769,125
+Aloo Gobi with Roti,0.1351,0.0397,0.0613,126
+Chana Pulao,0.0769,0.0217,0.0339,46
+Oats with Fruit,0.0,0.0,0.0,34
+Palak Paneer with Roti,0.0,0.0,0.0,42

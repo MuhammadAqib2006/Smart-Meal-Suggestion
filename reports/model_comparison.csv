@@ -1,0 +1,6 @@
+Model,Train Accuracy,Test Accuracy,Balanced Accuracy,Precision (Macro),Recall (Macro),F1-Score (Macro),F1-Score (Weighted),Top-3 Accuracy,Top-5 Accuracy,Train Time (s)
+HistGradientBoosting,0.6091,0.4723,0.3811,0.3802,0.3811,0.3722,0.449,0.786,0.9053,26.53
+Random Forest,0.6837,0.4623,0.3515,0.3792,0.3515,0.3335,0.4241,0.774,0.8953,2.25
+Logistic Regression,0.4512,0.443,0.3617,0.3982,0.3617,0.3535,0.4107,0.7567,0.8883,3.04
+Decision Tree,0.5414,0.425,0.3397,0.3673,0.3397,0.3414,0.4102,0.7067,0.7987,0.15
+Dummy Baseline,0.0949,0.095,0.037,0.0035,0.037,0.0064,0.0165,0.1423,0.251,0.06
