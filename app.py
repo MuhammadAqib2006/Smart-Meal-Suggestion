@@ -398,6 +398,11 @@ def load_report(filename):
     return pd.DataFrame()
 
 
+def render_html(markup):
+    clean = "\n".join(line.strip() for line in markup.splitlines() if line.strip())
+    st.markdown(clean, unsafe_allow_html=True)
+
+
 def is_vegetarian_dish(dish_name):
     lower = dish_name.lower()
     return not any(word in lower for word in NON_VEG_KEYWORDS)
@@ -467,6 +472,20 @@ def apply_preset(preset_name):
     vals = PRESETS[preset_name]
     for k, v in vals.items():
         st.session_state[f"inp_{k}"] = v
+    st.session_state["active_profile"] = {
+        "age": vals["age"],
+        "bmi": vals["bmi"],
+        "city": vals["city"],
+        "activity_level": vals["activity_level"],
+        "health_goal": vals["health_goal"],
+        "diet_pref": vals["diet_pref"],
+        "spice_pref": vals["spice_pref"],
+        "budget_pkr": vals["budget_pkr"],
+        "meal_time": vals["meal_time"],
+        "season": vals["season"],
+        "is_weekend": int(vals["is_weekend"]),
+        "is_ramadan": int(vals["is_ramadan"]),
+    }
 
 
 # Load resources
@@ -489,11 +508,30 @@ if "inp_strict_veg" not in st.session_state:
     st.session_state["inp_strict_veg"] = True
 if "inp_top_n" not in st.session_state:
     st.session_state["inp_top_n"] = 3
+if "active_profile" not in st.session_state:
+    st.session_state["active_profile"] = {
+        "age": default_preset["age"],
+        "bmi": default_preset["bmi"],
+        "city": default_preset["city"],
+        "activity_level": default_preset["activity_level"],
+        "health_goal": default_preset["health_goal"],
+        "diet_pref": default_preset["diet_pref"],
+        "spice_pref": default_preset["spice_pref"],
+        "budget_pkr": default_preset["budget_pkr"],
+        "meal_time": default_preset["meal_time"],
+        "season": default_preset["season"],
+        "is_weekend": int(default_preset["is_weekend"]),
+        "is_ramadan": int(default_preset["is_ramadan"]),
+    }
+if "active_strict_veg" not in st.session_state:
+    st.session_state["active_strict_veg"] = True
+if "active_top_n" not in st.session_state:
+    st.session_state["active_top_n"] = 3
 
 top5_badge = f"{comp_df.iloc[0]['Top-5 Accuracy']*100:.1f}%" if not comp_df.empty else "90.5%"
 
 # Minimalist Header
-st.markdown(
+render_html(
     f"""
     <div class="top-bar">
         <div>
@@ -503,8 +541,7 @@ st.markdown(
         </div>
         <div class="status-pill">{model_name} &bull; {top5_badge} Top-5 Accuracy</div>
     </div>
-    """,
-    unsafe_allow_html=True,
+    """
 )
 
 tab_finder, tab_ml = st.tabs(["Meal Finder", "ML Benchmarks"])
@@ -532,67 +569,83 @@ with tab_finder:
         b3.button("Ramadan", on_click=apply_preset, args=("Islamabad Ramadan",), use_container_width=True)
 
         st.markdown('<div style="height:0.45rem;"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="panel-label">Core Preferences (Live Update)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="panel-label">Core Preferences</div>', unsafe_allow_html=True)
 
-        meal_time = st.radio(
-            "Meal Time",
-            meal_times,
-            horizontal=True,
-            key="inp_meal_time",
-        )
-        budget_pkr = st.slider(
-            "Budget (PKR)",
-            min_value=100,
-            max_value=2500,
-            step=50,
-            key="inp_budget_pkr",
-        )
+        with st.form("meal_finder_form", border=False):
+            meal_time_in = st.radio(
+                "Meal Time",
+                meal_times,
+                horizontal=True,
+                key="inp_meal_time",
+            )
+            budget_in = st.slider(
+                "Budget (PKR)",
+                min_value=100,
+                max_value=2500,
+                step=50,
+                key="inp_budget_pkr",
+            )
 
-        r1c1, r1c2 = st.columns(2)
-        with r1c1:
-            city = st.selectbox("City", cities, key="inp_city")
-        with r1c2:
-            season = st.selectbox("Season", seasons, key="inp_season")
+            r1c1, r1c2 = st.columns(2)
+            with r1c1:
+                city_in = st.selectbox("City", cities, key="inp_city")
+            with r1c2:
+                season_in = st.selectbox("Season", seasons, key="inp_season")
 
-        r2c1, r2c2 = st.columns(2)
-        with r2c1:
-            diet_pref = st.selectbox("Diet", diets, key="inp_diet_pref")
-        with r2c2:
-            spice_pref = st.selectbox("Spice Level", spices, key="inp_spice_pref")
+            r2c1, r2c2 = st.columns(2)
+            with r2c1:
+                diet_in = st.selectbox("Diet", diets, key="inp_diet_pref")
+            with r2c2:
+                spice_in = st.selectbox("Spice Level", spices, key="inp_spice_pref")
 
-        strict_veg = st.toggle(
-            "Strict vegetarian filter (exclude meat dishes when Vegetarian)",
-            key="inp_strict_veg",
-        )
+            strict_veg_in = st.toggle(
+                "Strict vegetarian filter (exclude meat dishes when Vegetarian)",
+                key="inp_strict_veg",
+            )
 
-        with st.expander("Personal Details (Age, BMI, Goal & Occasion)", expanded=False):
-            p1, p2 = st.columns(2)
-            with p1:
-                health_goal = st.selectbox("Health Goal", goals, key="inp_health_goal")
-                age = st.slider("Age", 16, 70, key="inp_age")
-                is_weekend = st.checkbox("Weekend meal", key="inp_is_weekend")
-            with p2:
-                activity_level = st.selectbox("Activity Level", activities, key="inp_activity_level")
-                bmi = st.slider("BMI", 16.0, 42.0, step=0.5, key="inp_bmi")
-                is_ramadan = st.checkbox("Ramadan context", key="inp_is_ramadan")
+            with st.expander("Personal Details (Age, BMI, Goal & Occasion)", expanded=False):
+                p1, p2 = st.columns(2)
+                with p1:
+                    health_goal_in = st.selectbox("Health Goal", goals, key="inp_health_goal")
+                    age_in = st.slider("Age", 16, 70, key="inp_age")
+                    is_weekend_in = st.checkbox("Weekend meal", key="inp_is_weekend")
+                with p2:
+                    activity_in = st.selectbox("Activity Level", activities, key="inp_activity_level")
+                    bmi_in = st.slider("BMI", 16.0, 42.0, step=0.5, key="inp_bmi")
+                    is_ramadan_in = st.checkbox("Ramadan context", key="inp_is_ramadan")
 
-            top_n = st.radio("Suggestions to show", [3, 5], horizontal=True, key="inp_top_n")
+                top_n_in = st.radio("Suggestions to show", [3, 5], horizontal=True, key="inp_top_n")
 
-    # Gather current live profile
-    user_profile = {
-        "age": st.session_state["inp_age"],
-        "bmi": st.session_state["inp_bmi"],
-        "city": city,
-        "activity_level": st.session_state["inp_activity_level"],
-        "health_goal": st.session_state["inp_health_goal"],
-        "diet_pref": diet_pref,
-        "spice_pref": spice_pref,
-        "budget_pkr": budget_pkr,
-        "meal_time": meal_time,
-        "season": season,
-        "is_weekend": int(st.session_state["inp_is_weekend"]),
-        "is_ramadan": int(st.session_state["inp_is_ramadan"]),
-    }
+            submitted = st.form_submit_button("Suggest Meals", type="primary", use_container_width=True)
+
+        if submitted:
+            st.session_state["active_profile"] = {
+                "age": age_in,
+                "bmi": bmi_in,
+                "city": city_in,
+                "activity_level": activity_in,
+                "health_goal": health_goal_in,
+                "diet_pref": diet_in,
+                "spice_pref": spice_in,
+                "budget_pkr": budget_in,
+                "meal_time": meal_time_in,
+                "season": season_in,
+                "is_weekend": int(is_weekend_in),
+                "is_ramadan": int(is_ramadan_in),
+            }
+            st.session_state["active_strict_veg"] = bool(strict_veg_in)
+            st.session_state["active_top_n"] = int(top_n_in)
+
+    # Use only the submitted / active profile for predictions
+    user_profile = st.session_state["active_profile"]
+    meal_time = user_profile["meal_time"]
+    budget_pkr = user_profile["budget_pkr"]
+    city = user_profile["city"]
+    season = user_profile["season"]
+    diet_pref = user_profile["diet_pref"]
+    spice_pref = user_profile["spice_pref"]
+    strict_veg = st.session_state["active_strict_veg"]
+    show_n = int(st.session_state["active_top_n"])
 
     user_row = pd.DataFrame([user_profile], columns=feature_columns)
     probs = model.predict_proba(user_row)[0].copy()
@@ -602,8 +655,6 @@ with tab_finder:
         probs = np.where(veg_mask, probs, 0.0)
         if probs.sum() > 0:
             probs = probs / probs.sum()
-
-    show_n = int(st.session_state["inp_top_n"])
     top_idx = np.argsort(probs)[::-1][:show_n]
     rec_df = pd.DataFrame({
         "Rank": range(1, show_n + 1),
@@ -625,7 +676,7 @@ with tab_finder:
 
     with right_col:
         # 1. Hero Dish Spotlight Card
-        st.markdown(
+        render_html(
             f"""
             <div class="hero-card">
                 <div class="hero-top">
@@ -650,21 +701,19 @@ with tab_finder:
                     {ramadan_badge}
                 </div>
             </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
 
         # 2. Data-Backed "Why This Meal?" Explainability Box
         insights = compute_dish_insights(df, hero_dish, user_profile)
         insights_html = "".join(f'<div class="why-item">&bull; {line}</div>' for line in insights)
-        st.markdown(
+        render_html(
             f"""
             <div class="why-box">
                 <div class="why-title">Why This Meal? (From 15,000 Dataset Records)</div>
                 {insights_html}
             </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
 
         # 3. Runner-Up Alternatives
@@ -674,7 +723,7 @@ with tab_finder:
         for i, (_, row) in enumerate(runners.iterrows()):
             w_pct = max(4.0, min(100.0, float(row["Confidence"])))
             with r_cols[i % 2]:
-                st.markdown(
+                render_html(
                     f"""
                     <div class="runner-card">
                         <div class="runner-head">
@@ -688,8 +737,7 @@ with tab_finder:
                             <div class="bar-fill-sm" style="width:{w_pct}%;"></div>
                         </div>
                     </div>
-                    """,
-                    unsafe_allow_html=True,
+                    """
                 )
 
         # 4. Compact Plotly Confidence Bar Chart
@@ -831,12 +879,11 @@ with tab_ml:
         st.dataframe(df.head(50), use_container_width=True, height=230, hide_index=True)
 
 # Clean Footer
-st.markdown(
+render_html(
     """
     <div class="footer-bar">
         <span>Smart Meal Suggestion System &bull; Academic ML Prototype (Not Medical Advice)</span>
         <span>Group 11 (Section 5B): Muhammad Aqib (70176769) &amp; Maida Yaqoob (70176684)</span>
     </div>
-    """,
-    unsafe_allow_html=True,
+    """
 )
