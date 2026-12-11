@@ -18,8 +18,29 @@ REPORTS_DIR = APP_DIR / "reports"
 
 NON_VEG_KEYWORDS = ("chicken", "mutton", "nihari", "haleem", "kebab", "tikka", "shawarma", "omelette")
 
+PRESETS = {
+    "Lahore Winter Lunch": {
+        "age": 25, "bmi": 23.5, "city": "Lahore", "activity_level": "Moderate",
+        "health_goal": "Maintain", "diet_pref": "Non-Vegetarian", "spice_pref": "Medium",
+        "budget_pkr": 500, "meal_time": "Lunch", "season": "Winter",
+        "is_weekend": False, "is_ramadan": False,
+    },
+    "Karachi Veg Dinner": {
+        "age": 35, "bmi": 27.0, "city": "Karachi", "activity_level": "Low",
+        "health_goal": "Lose Weight", "diet_pref": "Vegetarian", "spice_pref": "Mild",
+        "budget_pkr": 350, "meal_time": "Dinner", "season": "Summer",
+        "is_weekend": True, "is_ramadan": False,
+    },
+    "Islamabad Ramadan": {
+        "age": 22, "bmi": 21.8, "city": "Islamabad", "activity_level": "Moderate",
+        "health_goal": "Maintain", "diet_pref": "Non-Vegetarian", "spice_pref": "Hot",
+        "budget_pkr": 600, "meal_time": "Dinner", "season": "Summer",
+        "is_weekend": False, "is_ramadan": True,
+    },
+}
+
 st.set_page_config(
-    page_title="Smart Meal Suggestion System",
+    page_title="Smart Meal AI",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -27,114 +48,291 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    .stApp {
+        background: radial-gradient(circle at 12% 0%, #15222E 0%, #0B0F14 52%);
+        color: #F1F5F9;
+    }
     .block-container {
-        max-width: 1080px;
-        padding-top: 2.2rem;
-        padding-bottom: 3rem;
+        max-width: 1180px;
+        padding-top: 1.75rem;
+        padding-bottom: 2.5rem;
         margin: 0 auto;
     }
     header[data-testid="stHeader"] {
         background: transparent;
     }
+    /* Header bar */
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
     .eyebrow {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #F59E0B;
+        margin-bottom: 0.2rem;
+    }
+    .brand-title {
+        font-size: 1.95rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #F8FAFC;
+        margin: 0;
+        line-height: 1.15;
+    }
+    .brand-sub {
+        font-size: 0.9rem;
+        color: #94A3B8;
+        margin-top: 0.25rem;
+    }
+    .status-pill {
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.32);
+        color: #6EE7B7;
         font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+    /* Tabs styling */
+    div[data-testid="stTabs"] button[data-baseweb="tab"] {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #94A3B8;
+        padding: 0.55rem 1.2rem;
+    }
+    div[data-testid="stTabs"] button[aria-selected="true"] {
+        color: #F8FAFC !important;
+    }
+    /* Control panel */
+    .panel-label {
+        font-size: 0.74rem;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #B84A27;
-        margin-bottom: 0.25rem;
+        color: #94A3B8;
+        margin-bottom: 0.5rem;
     }
-    .page-title {
-        font-size: 2.1rem;
+    /* Hero Dish Spotlight Card */
+    .hero-card {
+        background: linear-gradient(145deg, rgba(22, 32, 43, 0.95) 0%, rgba(15, 23, 32, 0.98) 100%);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 16px;
+        padding: 1.45rem 1.55rem;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+        margin-bottom: 0.95rem;
+    }
+    .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .hero-kicker {
+        font-size: 0.72rem;
         font-weight: 700;
-        color: #1F2933;
-        letter-spacing: -0.02em;
-        margin: 0;
-        line-height: 1.2;
-    }
-    .page-subtitle {
-        font-size: 0.98rem;
-        color: #52606D;
-        margin-top: 0.4rem;
-        margin-bottom: 1.2rem;
-    }
-    .kpi-card {
-        background: #FFFFFF;
-        border: 1px solid #E5E0D8;
-        border-radius: 10px;
-        padding: 1rem 1.15rem;
-    }
-    .kpi-label {
-        font-size: 0.76rem;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #616E7C;
-        margin-bottom: 0.25rem;
+        color: #F59E0B;
+        margin-bottom: 0.3rem;
     }
-    .kpi-value {
-        font-size: 1.55rem;
+    .hero-dish {
+        font-size: 1.75rem;
         font-weight: 700;
-        color: #1E4D3B;
-        line-height: 1.15;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.18;
     }
-    .kpi-value-accent {
-        color: #B84A27;
+    .hero-score-wrap {
+        text-align: right;
+        flex-shrink: 0;
     }
-    .result-row {
-        background: #FFFFFF;
-        border: 1px solid #E5E0D8;
-        border-radius: 10px;
-        padding: 0.85rem 1.1rem;
-        margin-bottom: 0.55rem;
+    .hero-score {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #F59E0B;
+        line-height: 1;
+    }
+    .hero-score-lbl {
+        font-size: 0.72rem;
+        color: #94A3B8;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 0.25rem;
+    }
+    .bar-track {
+        width: 100%;
+        height: 7px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 1rem 0 0.9rem 0;
+    }
+    .bar-fill-hero {
+        height: 100%;
+        background: linear-gradient(90deg, #F59E0B 0%, #10B981 100%);
+        border-radius: 999px;
+    }
+    .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+    .ctx-badge {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.26rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #CBD5E1;
+    }
+    .ctx-badge-green {
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.34);
+        color: #6EE7B7;
+    }
+    .ctx-badge-amber {
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.34);
+        color: #FCD34D;
+    }
+    /* Why This Meal box */
+    .why-box {
+        background: rgba(19, 26, 34, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 3px solid #10B981;
+        border-radius: 12px;
+        padding: 0.95rem 1.15rem;
+        margin-bottom: 0.95rem;
+    }
+    .why-title {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #6EE7B7;
+        margin-bottom: 0.45rem;
+    }
+    .why-item {
+        font-size: 0.88rem;
+        color: #CBD5E1;
+        line-height: 1.5;
+        margin-bottom: 0.22rem;
+    }
+    .why-item strong {
+        color: #F8FAFC;
+    }
+    /* Runner-up compact cards */
+    .runner-card {
+        background: rgba(19, 26, 34, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.6rem;
+    }
+    .runner-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 0.5rem;
     }
-    .result-row-top {
-        border-left: 4px solid #1E4D3B;
-        background: #F4F8F6;
+    .runner-rank {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748B;
     }
-    .result-rank {
+    .runner-dish {
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #F1F5F9;
+        margin-top: 0.12rem;
+    }
+    .runner-pct {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #34D399;
+        white-space: nowrap;
+    }
+    .bar-track-sm {
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 0.55rem;
+    }
+    .bar-fill-sm {
+        height: 100%;
+        background: #10B981;
+        border-radius: 999px;
+    }
+    /* Benchmark KPI Cards */
+    .kpi-card {
+        background: rgba(19, 26, 34, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+    }
+    .kpi-lbl {
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #7B8794;
+        letter-spacing: 0.09em;
+        color: #94A3B8;
     }
-    .result-dish {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #1F2933;
-        margin-top: 0.1rem;
+    .kpi-val {
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: #F8FAFC;
+        margin-top: 0.25rem;
+        line-height: 1.1;
     }
-    .result-pct {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #1E4D3B;
+    .kpi-val-amber { color: #F59E0B; }
+    .kpi-val-green { color: #34D399; }
+    .kpi-sub {
+        font-size: 0.78rem;
+        color: #64748B;
+        margin-top: 0.25rem;
     }
-    .result-pct-top {
-        color: #B84A27;
-    }
-    .section-note {
-        font-size: 0.85rem;
-        color: #616E7C;
-        margin-top: 0.4rem;
-    }
-    .footer-line {
-        border-top: 1px solid #E5E0D8;
-        margin-top: 2.5rem;
-        padding-top: 1rem;
-        font-size: 0.82rem;
-        color: #7B8794;
+    /* Footer */
+    .footer-bar {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 2rem;
+        padding-top: 0.9rem;
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 0.5rem;
+        font-size: 0.8rem;
+        color: #64748B;
     }
-    div[data-testid="stTabs"] button[data-baseweb="tab"] {
-        font-size: 0.95rem;
+    /* Make preset buttons sleeker */
+    div.stButton > button {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #E2E8F0;
+        border-radius: 8px;
+        font-size: 0.8rem;
         font-weight: 600;
-        padding: 0.5rem 1.1rem;
+        padding: 0.35rem 0.6rem;
+        transition: all 0.15s ease;
+    }
+    div.stButton > button:hover {
+        border-color: #F59E0B;
+        color: #FCD34D;
+        background: rgba(245, 158, 11, 0.1);
     }
     </style>
     """,
@@ -182,7 +380,11 @@ def _train_fallback_bundle(df):
 def load_model_bundle():
     if MODEL_PATH.exists():
         try:
-            return joblib.load(MODEL_PATH)
+            loaded = joblib.load(MODEL_PATH)
+            # Quick compatibility check across scikit-learn versions
+            df_sample = load_dataset().drop(columns=["recommended_meal"]).iloc[:1]
+            loaded["model"].predict_proba(df_sample)
+            return loaded
         except Exception:
             pass
     return _train_fallback_bundle(load_dataset())
@@ -201,6 +403,73 @@ def is_vegetarian_dish(dish_name):
     return not any(word in lower for word in NON_VEG_KEYWORDS)
 
 
+def compute_dish_insights(df, dish_name, user_profile):
+    """Compute concise, real data-backed insights for the top recommended dish."""
+    insights = []
+
+    # 1. Context match rate in the 15,000-row dataset
+    sub_exact = df[
+        (df["meal_time"] == user_profile["meal_time"])
+        & (df["season"] == user_profile["season"])
+        & (df["city"] == user_profile["city"])
+    ]
+    if len(sub_exact) >= 15 and (sub_exact["recommended_meal"] == dish_name).sum() > 0:
+        pct = (sub_exact["recommended_meal"] == dish_name).mean() * 100
+        insights.append(
+            f"Chosen by <strong>{pct:.0f}%</strong> of recorded <strong>{user_profile['city']}</strong> "
+            f"{user_profile['season'].lower()} {user_profile['meal_time'].lower()} profiles ({len(sub_exact)} records)."
+        )
+    else:
+        sub_ctx = df[
+            (df["meal_time"] == user_profile["meal_time"])
+            & (df["season"] == user_profile["season"])
+        ]
+        if len(sub_ctx) > 0:
+            pct = (sub_ctx["recommended_meal"] == dish_name).mean() * 100
+            insights.append(
+                f"Appears in <strong>{pct:.1f}%</strong> of all <strong>{user_profile['season']} "
+                f"{user_profile['meal_time']}</strong> records across Pakistan ({len(sub_ctx):,} entries)."
+            )
+
+    # 2. Budget fit against historical median / IQR
+    dish_df = df[df["recommended_meal"] == dish_name]
+    budgets = dish_df["budget_pkr"].dropna()
+    if len(budgets) > 0:
+        med_b = int(round(budgets.median()))
+        q25 = int(round(budgets.quantile(0.25)))
+        q75 = int(round(budgets.quantile(0.75)))
+        user_b = int(user_profile["budget_pkr"])
+        if q25 <= user_b <= q75:
+            fit_label = "right inside"
+        elif user_b > q75:
+            fit_label = "comfortably above"
+        else:
+            fit_label = "slightly below"
+        insights.append(
+            f"Your <strong>PKR {user_b:,}</strong> budget is {fit_label} this dish's typical range "
+            f"(<strong>PKR {q25:,} - {q75:,}</strong>, median PKR {med_b:,})."
+        )
+
+    # 3. Spice & Meal-time alignment in dataset
+    if len(dish_df) > 0:
+        top_spice = dish_df["spice_pref"].mode().iloc[0]
+        top_meal_time = dish_df["meal_time"].mode().iloc[0]
+        spice_match = (dish_df["spice_pref"] == user_profile["spice_pref"]).mean() * 100
+        insights.append(
+            f"Most popular as a <strong>{top_meal_time}</strong> dish (typical spice: <strong>{top_spice}</strong>; "
+            f"<strong>{spice_match:.0f}%</strong> match your {user_profile['spice_pref']} preference)."
+        )
+
+    return insights
+
+
+def apply_preset(preset_name):
+    vals = PRESETS[preset_name]
+    for k, v in vals.items():
+        st.session_state[f"inp_{k}"] = v
+
+
+# Load resources
 df = load_dataset()
 bundle = load_model_bundle()
 model = bundle["model"]
@@ -211,136 +480,221 @@ classes = np.array(bundle["classes"])
 comp_df = load_report("model_comparison.csv")
 imp_df = load_report("feature_importance.csv")
 
-# Clean Minimal Header
-st.markdown('<div class="eyebrow">Machine Learning Project | Group 11</div>', unsafe_allow_html=True)
-st.markdown('<h1 class="page-title">Smart Meal Suggestion System</h1>', unsafe_allow_html=True)
+# Initialize widget state once
+default_preset = PRESETS["Lahore Winter Lunch"]
+for k, v in default_preset.items():
+    if f"inp_{k}" not in st.session_state:
+        st.session_state[f"inp_{k}"] = v
+if "inp_strict_veg" not in st.session_state:
+    st.session_state["inp_strict_veg"] = True
+if "inp_top_n" not in st.session_state:
+    st.session_state["inp_top_n"] = 3
+
+top5_badge = f"{comp_df.iloc[0]['Top-5 Accuracy']*100:.1f}%" if not comp_df.empty else "90.5%"
+
+# Minimalist Header
 st.markdown(
-    '<div class="page-subtitle">Supervised multi-class recommendation across 27 Pakistani dishes using 12 personal and meal context inputs.</div>',
+    f"""
+    <div class="top-bar">
+        <div>
+            <div class="eyebrow">Machine Learning Project &bull; Group 11</div>
+            <h1 class="brand-title">Smart Meal Suggestion System</h1>
+            <div class="brand-sub">Instant Pakistani meal recommendations powered by {model_name} across 27 dishes.</div>
+        </div>
+        <div class="status-pill">{model_name} &bull; {top5_badge} Top-5 Accuracy</div>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
-tab_rec, tab_model, tab_data = st.tabs(["Meal Recommender", "Model & Insights", "Dataset & Scope"])
+tab_finder, tab_ml = st.tabs(["Meal Finder", "ML Benchmarks"])
 
 
 # ==============================================================================
-# TAB 1: MEAL RECOMMENDER (Clean, Uncluttered Live Demo)
+# TAB 1: MEAL FINDER (Split-Screen, Live Instant Updates, Zero Clutter)
 # ==============================================================================
-with tab_rec:
-    presets = {
-        "Lahore Winter Lunch": {
-            "age": 25, "bmi": 23.5, "city": "Lahore", "activity_level": "Moderate",
-            "health_goal": "Maintain", "diet_pref": "Non-Vegetarian", "spice_pref": "Medium",
-            "budget_pkr": 500, "meal_time": "Lunch", "season": "Winter",
-            "is_weekend": 0, "is_ramadan": 0,
-        },
-        "Karachi Veg Dinner": {
-            "age": 35, "bmi": 27.0, "city": "Karachi", "activity_level": "Low",
-            "health_goal": "Lose Weight", "diet_pref": "Vegetarian", "spice_pref": "Mild",
-            "budget_pkr": 350, "meal_time": "Dinner", "season": "Summer",
-            "is_weekend": 1, "is_ramadan": 0,
-        },
-        "Islamabad Ramadan": {
-            "age": 22, "bmi": 21.8, "city": "Islamabad", "activity_level": "Moderate",
-            "health_goal": "Maintain", "diet_pref": "Non-Vegetarian", "spice_pref": "Hot",
-            "budget_pkr": 600, "meal_time": "Dinner", "season": "Summer",
-            "is_weekend": 0, "is_ramadan": 1,
-        },
-    }
+with tab_finder:
+    left_col, right_col = st.columns([0.92, 1.28], gap="large")
 
-    if "selected_preset" not in st.session_state:
-        st.session_state["selected_preset"] = presets["Lahore Winter Lunch"]
-
-    p_col_lbl, p1, p2, p3 = st.columns([1.1, 1.3, 1.3, 1.3])
-    p_col_lbl.markdown("<div style='padding-top:0.45rem; font-size:0.86rem; color:#616E7C; font-weight:600;'>Sample profiles:</div>", unsafe_allow_html=True)
-    for col, (label, vals) in zip([p1, p2, p3], presets.items()):
-        if col.button(label, use_container_width=True):
-            st.session_state["selected_preset"] = vals
-
-    cur = st.session_state["selected_preset"]
     cities = sorted(df["city"].dropna().unique().tolist())
-    activities = ["Low", "Moderate", "High"]
-    goals = ["Lose Weight", "Maintain", "Gain Muscle"]
-    diets = ["Non-Vegetarian", "Vegetarian"]
-    spices = ["Mild", "Medium", "Hot"]
     meal_times = ["Breakfast", "Lunch", "Dinner", "Snack"]
     seasons = ["Winter", "Summer", "Monsoon", "Spring", "Autumn"]
+    diets = ["Non-Vegetarian", "Vegetarian"]
+    spices = ["Mild", "Medium", "Hot"]
+    goals = ["Lose Weight", "Maintain", "Gain Muscle"]
+    activities = ["Low", "Moderate", "High"]
 
-    with st.form("recommender_form", border=True):
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            meal_time = st.selectbox("Meal Time", meal_times, index=meal_times.index(cur["meal_time"]))
-            budget_pkr = st.slider("Budget (PKR)", 100, 2500, int(cur["budget_pkr"]), step=50)
-            spice_pref = st.selectbox("Spice Preference", spices, index=spices.index(cur["spice_pref"]))
-            season = st.selectbox("Season", seasons, index=seasons.index(cur["season"]))
+    with left_col:
+        st.markdown('<div class="panel-label">Quick Presets</div>', unsafe_allow_html=True)
+        b1, b2, b3 = st.columns(3)
+        b1.button("Lahore Lunch", on_click=apply_preset, args=("Lahore Winter Lunch",), use_container_width=True)
+        b2.button("Karachi Veg", on_click=apply_preset, args=("Karachi Veg Dinner",), use_container_width=True)
+        b3.button("Ramadan", on_click=apply_preset, args=("Islamabad Ramadan",), use_container_width=True)
 
-        with c2:
-            city = st.selectbox("City", cities, index=cities.index(cur["city"]))
-            diet_pref = st.selectbox("Diet Preference", diets, index=diets.index(cur["diet_pref"]))
-            health_goal = st.selectbox("Health Goal", goals, index=goals.index(cur["health_goal"]))
-            activity_level = st.selectbox("Activity Level", activities, index=activities.index(cur["activity_level"]))
+        st.markdown('<div style="height:0.45rem;"></div>', unsafe_allow_html=True)
+        st.markdown('<div class="panel-label">Core Preferences (Live Update)</div>', unsafe_allow_html=True)
 
-        with c3:
-            age = st.slider("Age", 16, 70, int(cur["age"]))
-            bmi = st.slider("BMI", 16.0, 42.0, float(cur["bmi"]), step=0.5)
-            is_weekend = st.checkbox("Weekend meal", value=bool(cur["is_weekend"]))
-            is_ramadan = st.checkbox("Ramadan context", value=bool(cur["is_ramadan"]))
+        meal_time = st.radio(
+            "Meal Time",
+            meal_times,
+            horizontal=True,
+            key="inp_meal_time",
+        )
+        budget_pkr = st.slider(
+            "Budget (PKR)",
+            min_value=100,
+            max_value=2500,
+            step=50,
+            key="inp_budget_pkr",
+        )
 
-        opt_left, opt_mid, opt_right = st.columns([1.2, 2.0, 1.3])
-        with opt_left:
-            top_n = st.radio("Suggestions", [3, 5], horizontal=True, index=0)
-        with opt_mid:
-            strict_veg = st.checkbox("Enforce vegetarian filter", value=True)
-        with opt_right:
-            st.form_submit_button("Suggest Meals", type="primary", use_container_width=True)
+        r1c1, r1c2 = st.columns(2)
+        with r1c1:
+            city = st.selectbox("City", cities, key="inp_city")
+        with r1c2:
+            season = st.selectbox("Season", seasons, key="inp_season")
 
-    user_row = pd.DataFrame([{
-        "age": age, "bmi": bmi, "city": city, "activity_level": activity_level,
-        "health_goal": health_goal, "diet_pref": diet_pref, "spice_pref": spice_pref,
-        "budget_pkr": budget_pkr, "meal_time": meal_time, "season": season,
-        "is_weekend": int(is_weekend), "is_ramadan": int(is_ramadan),
-    }], columns=feature_columns)
+        r2c1, r2c2 = st.columns(2)
+        with r2c1:
+            diet_pref = st.selectbox("Diet", diets, key="inp_diet_pref")
+        with r2c2:
+            spice_pref = st.selectbox("Spice Level", spices, key="inp_spice_pref")
 
+        strict_veg = st.toggle(
+            "Strict vegetarian filter (exclude meat dishes when Vegetarian)",
+            key="inp_strict_veg",
+        )
+
+        with st.expander("Personal Details (Age, BMI, Goal & Occasion)", expanded=False):
+            p1, p2 = st.columns(2)
+            with p1:
+                health_goal = st.selectbox("Health Goal", goals, key="inp_health_goal")
+                age = st.slider("Age", 16, 70, key="inp_age")
+                is_weekend = st.checkbox("Weekend meal", key="inp_is_weekend")
+            with p2:
+                activity_level = st.selectbox("Activity Level", activities, key="inp_activity_level")
+                bmi = st.slider("BMI", 16.0, 42.0, step=0.5, key="inp_bmi")
+                is_ramadan = st.checkbox("Ramadan context", key="inp_is_ramadan")
+
+            top_n = st.radio("Suggestions to show", [3, 5], horizontal=True, key="inp_top_n")
+
+    # Gather current live profile
+    user_profile = {
+        "age": st.session_state["inp_age"],
+        "bmi": st.session_state["inp_bmi"],
+        "city": city,
+        "activity_level": st.session_state["inp_activity_level"],
+        "health_goal": st.session_state["inp_health_goal"],
+        "diet_pref": diet_pref,
+        "spice_pref": spice_pref,
+        "budget_pkr": budget_pkr,
+        "meal_time": meal_time,
+        "season": season,
+        "is_weekend": int(st.session_state["inp_is_weekend"]),
+        "is_ramadan": int(st.session_state["inp_is_ramadan"]),
+    }
+
+    user_row = pd.DataFrame([user_profile], columns=feature_columns)
     probs = model.predict_proba(user_row)[0].copy()
+
     if strict_veg and diet_pref == "Vegetarian":
-        mask = np.array([is_vegetarian_dish(c) for c in classes])
-        probs = np.where(mask, probs, 0.0)
+        veg_mask = np.array([is_vegetarian_dish(c) for c in classes])
+        probs = np.where(veg_mask, probs, 0.0)
         if probs.sum() > 0:
             probs = probs / probs.sum()
 
-    top_idx = np.argsort(probs)[::-1][:top_n]
+    show_n = int(st.session_state["inp_top_n"])
+    top_idx = np.argsort(probs)[::-1][:show_n]
     rec_df = pd.DataFrame({
-        "Rank": range(1, top_n + 1),
+        "Rank": range(1, show_n + 1),
         "Dish": classes[top_idx],
-        "Confidence": np.round(probs[top_idx] * 100, 2),
+        "Confidence": np.round(probs[top_idx] * 100, 1),
     })
 
-    st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
-    left_res, right_res = st.columns([1.05, 1.2], gap="large")
+    hero_dish = rec_df.iloc[0]["Dish"]
+    hero_conf = float(rec_df.iloc[0]["Confidence"])
+    hero_bar_w = max(4.0, min(100.0, hero_conf))
 
-    with left_res:
-        st.markdown(f"**Top {top_n} Recommended Dishes**")
-        for _, row in rec_df.iterrows():
-            is_top = int(row["Rank"]) == 1
-            row_cls = "result-row result-row-top" if is_top else "result-row"
-            pct_cls = "result-pct result-pct-top" if is_top else "result-pct"
-            rank_txt = "Best Match" if is_top else f"Option #{int(row['Rank'])}"
-            st.markdown(
-                f"""
-                <div class="{row_cls}">
+    # Budget badge logic
+    dish_med_budget = int(round(df.loc[df["recommended_meal"] == hero_dish, "budget_pkr"].dropna().median()))
+    budget_badge = (
+        f"Fits PKR {budget_pkr:,} Budget" if budget_pkr >= dish_med_budget else f"Typical Avg: PKR {dish_med_budget:,}"
+    )
+    diet_tag = "Vegetarian" if is_vegetarian_dish(hero_dish) else "Non-Vegetarian"
+    ramadan_badge = '<span class="ctx-badge ctx-badge-amber">Ramadan Mode</span>' if user_profile["is_ramadan"] else ""
+
+    with right_col:
+        # 1. Hero Dish Spotlight Card
+        st.markdown(
+            f"""
+            <div class="hero-card">
+                <div class="hero-top">
                     <div>
-                        <div class="result-rank">{rank_txt}</div>
-                        <div class="result-dish">{row['Dish']}</div>
+                        <div class="hero-kicker">Best Match for Your Profile</div>
+                        <div class="hero-dish">{hero_dish}</div>
                     </div>
-                    <div class="{pct_cls}">{row['Confidence']:.1f}%</div>
+                    <div class="hero-score-wrap">
+                        <div class="hero-score">{hero_conf:.1f}%</div>
+                        <div class="hero-score-lbl">Confidence</div>
+                    </div>
                 </div>
-                """,
-                unsafe_allow_html=True,
-            )
+                <div class="bar-track">
+                    <div class="bar-fill-hero" style="width:{hero_bar_w}%;"></div>
+                </div>
+                <div class="badge-row">
+                    <span class="ctx-badge ctx-badge-green">{budget_badge}</span>
+                    <span class="ctx-badge">{meal_time}</span>
+                    <span class="ctx-badge">{season} &bull; {city}</span>
+                    <span class="ctx-badge">{diet_tag}</span>
+                    <span class="ctx-badge">{spice_pref} Spice</span>
+                    {ramadan_badge}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-    with right_res:
-        st.markdown("**Model Confidence Distribution**")
+        # 2. Data-Backed "Why This Meal?" Explainability Box
+        insights = compute_dish_insights(df, hero_dish, user_profile)
+        insights_html = "".join(f'<div class="why-item">&bull; {line}</div>' for line in insights)
+        st.markdown(
+            f"""
+            <div class="why-box">
+                <div class="why-title">Why This Meal? (From 15,000 Dataset Records)</div>
+                {insights_html}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # 3. Runner-Up Alternatives
+        runners = rec_df.iloc[1:]
+        st.markdown('<div class="panel-label">Close Alternatives</div>', unsafe_allow_html=True)
+        r_cols = st.columns(2)
+        for i, (_, row) in enumerate(runners.iterrows()):
+            w_pct = max(4.0, min(100.0, float(row["Confidence"])))
+            with r_cols[i % 2]:
+                st.markdown(
+                    f"""
+                    <div class="runner-card">
+                        <div class="runner-head">
+                            <div>
+                                <div class="runner-rank">Option #{int(row['Rank'])}</div>
+                                <div class="runner-dish">{row['Dish']}</div>
+                            </div>
+                            <div class="runner-pct">{row['Confidence']:.1f}%</div>
+                        </div>
+                        <div class="bar-track-sm">
+                            <div class="bar-fill-sm" style="width:{w_pct}%;"></div>
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+        # 4. Compact Plotly Confidence Bar Chart
         chart_df = rec_df.sort_values("Confidence", ascending=True)
-        bar_colors = ["#1E4D3B" if d != rec_df.iloc[0]["Dish"] else "#B84A27" for d in chart_df["Dish"]]
+        bar_colors = ["#10B981" if d != hero_dish else "#F59E0B" for d in chart_df["Dish"]]
         fig = px.bar(
             chart_df,
             x="Confidence",
@@ -355,53 +709,51 @@ with tab_rec:
             cliponaxis=False,
         )
         fig.update_layout(
-            height=265 if top_n == 3 else 330,
-            xaxis_title="Confidence (%)",
+            height=190 if show_n == 3 else 250,
+            xaxis_title="",
             yaxis_title="",
-            xaxis_range=[0, min(108, max(35, float(chart_df["Confidence"].max()) + 16))],
-            xaxis=dict(showgrid=True, gridcolor="#EAE6DF", zeroline=False),
+            xaxis_range=[0, min(110, max(38, float(chart_df["Confidence"].max()) + 18))],
+            xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False, ticksuffix="%"),
             yaxis=dict(showgrid=False),
-            margin=dict(l=5, r=30, t=10, b=30),
+            margin=dict(l=0, r=28, t=8, b=10),
             plot_bgcolor="rgba(0,0,0,0)",
             paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#1F2933"),
+            font=dict(color="#CBD5E1", size=12),
         )
         st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
-    st.markdown(
-        f'<div class="section-note">Active model: <strong>{model_name}</strong>. '
-        'Confidence scores reflect learned patterns from pakistani_meal_choices.csv and are for academic demonstration, not clinical diet advice.</div>',
-        unsafe_allow_html=True,
-    )
-
 
 # ==============================================================================
-# TAB 2: MODEL & INSIGHTS (Clean Benchmark + Feature Importance)
+# TAB 2: ML BENCHMARKS (Focused on ML Presentation Requirements)
 # ==============================================================================
-with tab_model:
+with tab_ml:
     top1_str = f"{comp_df.iloc[0]['Test Accuracy']*100:.1f}%" if not comp_df.empty else "47.2%"
     top3_str = f"{comp_df.iloc[0]['Top-3 Accuracy']*100:.1f}%" if not comp_df.empty else "78.6%"
     top5_str = f"{comp_df.iloc[0]['Top-5 Accuracy']*100:.1f}%" if not comp_df.empty else "90.5%"
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.markdown('<div class="kpi-card"><div class="kpi-label">Dataset Size</div><div class="kpi-value">15,000</div></div>', unsafe_allow_html=True)
-    k2.markdown(f'<div class="kpi-card"><div class="kpi-label">Top-1 Accuracy</div><div class="kpi-value">{top1_str}</div></div>', unsafe_allow_html=True)
-    k3.markdown(f'<div class="kpi-card"><div class="kpi-label">Top-3 Accuracy</div><div class="kpi-value">{top3_str}</div></div>', unsafe_allow_html=True)
-    k4.markdown(f'<div class="kpi-card"><div class="kpi-label">Top-5 Accuracy</div><div class="kpi-value kpi-value-accent">{top5_str}</div></div>', unsafe_allow_html=True)
+    k1.markdown('<div class="kpi-card"><div class="kpi-lbl">Dataset</div><div class="kpi-val">15,000</div><div class="kpi-sub">12 inputs &bull; 27 dishes</div></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="kpi-card"><div class="kpi-lbl">Top-1 Accuracy</div><div class="kpi-val">{top1_str}</div><div class="kpi-sub">5x over Dummy Baseline</div></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="kpi-card"><div class="kpi-lbl">Top-3 Accuracy</div><div class="kpi-val kpi-val-green">{top3_str}</div><div class="kpi-sub">True dish in top 3 picks</div></div>', unsafe_allow_html=True)
+    k4.markdown(f'<div class="kpi-card"><div class="kpi-lbl">Top-5 Accuracy</div><div class="kpi-val kpi-val-amber">{top5_str}</div><div class="kpi-sub">Held-out 3,000 test set</div></div>', unsafe_allow_html=True)
 
-    st.markdown("<div style='height:1.1rem;'></div>", unsafe_allow_html=True)
+    st.markdown('<div style="height:1rem;"></div>', unsafe_allow_html=True)
     m_left, m_right = st.columns(2, gap="large")
 
     with m_left:
         if not comp_df.empty:
-            st.markdown("**5-Model Test Benchmark (Top-1, Top-3 & Top-5)**")
+            st.markdown('<div class="panel-label">5-Model Test Comparison</div>', unsafe_allow_html=True)
             melted = comp_df.melt(
                 id_vars="Model",
                 value_vars=["Test Accuracy", "Top-3 Accuracy", "Top-5 Accuracy"],
                 var_name="Metric",
                 value_name="Score",
             )
-            melted["Metric"] = melted["Metric"].replace({"Test Accuracy": "Top-1 Acc", "Top-3 Accuracy": "Top-3 Acc", "Top-5 Accuracy": "Top-5 Acc"})
+            melted["Metric"] = melted["Metric"].replace({
+                "Test Accuracy": "Top-1",
+                "Top-3 Accuracy": "Top-3",
+                "Top-5 Accuracy": "Top-5",
+            })
             melted["Score (%)"] = (melted["Score"] * 100).round(1)
             fig_m = px.bar(
                 melted,
@@ -410,29 +762,32 @@ with tab_model:
                 color="Metric",
                 barmode="group",
                 text="Score (%)",
-                color_discrete_map={"Top-1 Acc": "#1E4D3B", "Top-3 Acc": "#4B7F6A", "Top-5 Acc": "#B84A27"},
+                color_discrete_map={"Top-1": "#3B82F6", "Top-3": "#10B981", "Top-5": "#F59E0B"},
             )
             fig_m.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
             fig_m.update_layout(
-                height=380,
-                yaxis_range=[0, 108],
+                height=370,
+                yaxis_range=[0, 110],
                 xaxis_title="",
-                yaxis_title="Score (%)",
+                yaxis_title="Test Score (%)",
                 legend_title="",
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
-                yaxis=dict(showgrid=True, gridcolor="#EAE6DF"),
-                margin=dict(l=5, r=5, t=35, b=10),
+                yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.07)"),
+                margin=dict(l=5, r=5, t=30, b=10),
                 plot_bgcolor="rgba(0,0,0,0)",
                 paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#1F2933"),
+                font=dict(color="#CBD5E1"),
             )
             st.plotly_chart(fig_m, use_container_width=True, config={"displayModeBar": False})
 
     with m_right:
         if not imp_df.empty:
-            st.markdown("**Permutation Feature Importance (Weighted F1 Drop)**")
+            st.markdown('<div class="panel-label">Permutation Feature Importance (Weighted F1 Drop)</div>', unsafe_allow_html=True)
             fi_df = imp_df.sort_values("Importance Mean", ascending=True)
-            fi_colors = ["#B84A27" if v > 0.06 else ("#1E4D3B" if v > 0.02 else "#CBD2D9") for v in fi_df["Importance Mean"]]
+            fi_colors = [
+                "#F59E0B" if v > 0.06 else ("#10B981" if v > 0.02 else "#475569")
+                for v in fi_df["Importance Mean"]
+            ]
             fig_fi = px.bar(
                 fi_df,
                 x="Importance Mean",
@@ -440,103 +795,47 @@ with tab_model:
                 orientation="h",
                 error_x="Importance Std",
             )
-            fig_fi.update_traces(marker_color=fi_colors)
+            fig_fi.update_traces(marker_color=fi_colors, error_x_color="#94A3B8")
             fig_fi.update_layout(
-                height=380,
+                height=370,
                 xaxis_title="Mean F1 Decrease",
                 yaxis_title="",
-                xaxis=dict(showgrid=True, gridcolor="#EAE6DF", zeroline=False),
-                margin=dict(l=5, r=15, t=35, b=10),
+                xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.07)", zeroline=False),
+                margin=dict(l=5, r=15, t=30, b=10),
                 plot_bgcolor="rgba(0,0,0,0)",
                 paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#1F2933"),
+                font=dict(color="#CBD5E1"),
             )
             st.plotly_chart(fig_fi, use_container_width=True, config={"displayModeBar": False})
 
-    if not comp_df.empty:
-        with st.expander("View Complete Model Evaluation Metrics Table"):
+    with st.expander("Full Evaluation Metrics Table", expanded=False):
+        if not comp_df.empty:
             disp = comp_df.copy()
-            for col in ["Train Accuracy", "Test Accuracy", "Balanced Accuracy", "F1-Score (Macro)", "F1-Score (Weighted)", "Top-3 Accuracy", "Top-5 Accuracy"]:
+            pct_cols = [
+                "Train Accuracy", "Test Accuracy", "Balanced Accuracy",
+                "F1-Score (Macro)", "F1-Score (Weighted)", "Top-3 Accuracy", "Top-5 Accuracy",
+            ]
+            for col in pct_cols:
                 if col in disp.columns:
                     disp[col] = (disp[col] * 100).round(2).astype(str) + "%"
-            st.dataframe(disp[["Model", "Train Accuracy", "Test Accuracy", "Balanced Accuracy", "F1-Score (Macro)", "F1-Score (Weighted)", "Top-3 Accuracy", "Top-5 Accuracy"]], use_container_width=True, hide_index=True)
+            st.dataframe(disp[["Model"] + [c for c in pct_cols if c in disp.columns]], use_container_width=True, hide_index=True)
 
-
-# ==============================================================================
-# TAB 3: DATASET & SCOPE (Concise Overview + Clean Filterable Preview)
-# ==============================================================================
-with tab_data:
-    s_left, s_right = st.columns([1.05, 1.15], gap="large")
-
-    with s_left:
-        st.markdown("**Project Summary**")
+    with st.expander("Pipeline Architecture & Dataset Sample", expanded=False):
         st.markdown(
             """
-            - **Problem:** Recommend suitable Pakistani meals across 27 dishes from 12 personal and contextual inputs.
-            - **Dataset:** `pakistani_meal_choices.csv` (15,000 records, 13 columns, 0 duplicates; missing inputs in `bmi`, `activity_level`, and `budget_pkr`).
-            - **Preprocessing:** Stratified 80/20 split performed first to avoid data leakage, followed by median/mode imputation, `StandardScaler`, and `OneHotEncoder` inside one scikit-learn pipeline.
-            - **Models Tested:** Dummy Baseline, Decision Tree, Logistic Regression, Random Forest, and **HistGradientBoosting** (selected winner: 47.2% Top-1, 78.6% Top-3, 90.5% Top-5).
+            - **Leak-Free Split:** Stratified 80/20 train-test split (`12,000` train / `3,000` test, `random_state=42`) performed before fitting any preprocessing transformer.
+            - **Preprocessing:** Numeric median imputation (`bmi`, `budget_pkr`) + `StandardScaler`; categorical most-frequent imputation (`activity_level`) + `OneHotEncoder(handle_unknown="ignore")`.
+            - **Selected Classifier:** `HistGradientBoostingClassifier` (`max_iter=120`, `max_depth=5`, `learning_rate=0.08`, `min_samples_leaf=25`).
             """
         )
+        st.dataframe(df.head(50), use_container_width=True, height=230, hide_index=True)
 
-    with s_right:
-        st.markdown("**Top 10 Most Frequent Dishes in Dataset**")
-        top10 = df["recommended_meal"].value_counts().head(10).reset_index()
-        top10.columns = ["Meal", "Records"]
-        fig_d = px.bar(
-            top10.sort_values("Records"),
-            x="Records",
-            y="Meal",
-            orientation="h",
-        )
-        fig_d.update_traces(marker_color="#1E4D3B")
-        fig_d.update_layout(
-            height=290,
-            xaxis_title="Records",
-            yaxis_title="",
-            xaxis=dict(showgrid=True, gridcolor="#EAE6DF"),
-            margin=dict(l=5, r=15, t=5, b=25),
-            plot_bgcolor="rgba(0,0,0,0)",
-            paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#1F2933"),
-        )
-        st.plotly_chart(fig_d, use_container_width=True, config={"displayModeBar": False})
-
-    st.divider()
-    st.markdown("**Dataset Preview**")
-    fc1, fc2, fc3 = st.columns(3)
-    with fc1:
-        f_city = st.multiselect("City", sorted(df["city"].dropna().unique().tolist()))
-    with fc2:
-        f_mt = st.multiselect("Meal Time", sorted(df["meal_time"].dropna().unique().tolist()))
-    with fc3:
-        f_diet = st.multiselect("Diet", sorted(df["diet_pref"].dropna().unique().tolist()))
-
-    sub_df = df.copy()
-    if f_city:
-        sub_df = sub_df[sub_df["city"].isin(f_city)]
-    if f_mt:
-        sub_df = sub_df[sub_df["meal_time"].isin(f_mt)]
-    if f_diet:
-        sub_df = sub_df[sub_df["diet_pref"].isin(f_diet)]
-
-    st.dataframe(sub_df.head(100), use_container_width=True, height=280, hide_index=True)
-    d_left, d_right = st.columns([2.2, 1])
-    d_left.markdown(f'<div class="section-note">Showing up to 100 of {len(sub_df):,} matching records (total dataset: {len(df):,}).</div>', unsafe_allow_html=True)
-    d_right.download_button(
-        "Download Filtered CSV",
-        data=sub_df.to_csv(index=False).encode("utf-8"),
-        file_name="pakistani_meals_filtered.csv",
-        mime="text/csv",
-        use_container_width=True,
-    )
-
-# Minimalist Footer
+# Clean Footer
 st.markdown(
     """
-    <div class="footer-line">
-        <span>Smart Meal Suggestion System | Machine Learning Project</span>
-        <span>Group 11 (Section 5B): Muhammad Aqib (70176769) &amp; Maida Yaqoob (70176684) | University of Lahore</span>
+    <div class="footer-bar">
+        <span>Smart Meal Suggestion System &bull; Academic ML Prototype (Not Medical Advice)</span>
+        <span>Group 11 (Section 5B): Muhammad Aqib (70176769) &amp; Maida Yaqoob (70176684)</span>
     </div>
     """,
     unsafe_allow_html=True,
