@@ -1,0 +1,22 @@
+SMART MEAL AI - QUICK SETUP GUIDE (WINDOWS & ONLINE LINK)
+
+=== PART 1: RUN LOCALLY IN VS CODE ===
+1. Open the folder 'Smart_Meal_AI_Final' in VS Code (app.py should be in root).
+2. Open Terminal -> New Terminal and run:
+
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python -m streamlit run app.py
+
+   (If PowerShell blocks activation, run once:
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass)
+
+3. Browser will open at: http://localhost:8501
+
+=== PART 2: GET LIVE .STREAMLIT.APP LINK (FREE, 5 MINUTES) ===
+1. Go to https://github.com -> Sign in -> New Repository -> Public.
+2. Upload all contents of 'Smart_Meal_AI_Final' (keep folder structure: data/, models/, reports/, .streamlit/, notebooks/, app.py, requirements.txt).
+3. Go to https://share.streamlit.io -> Sign in with GitHub -> Create app.
+4. Select your repository, branch 'main', Main file path 'app.py' -> Click Deploy.
+5. Copy your live link (e.g. https://smart-meal-ai-xxxx.streamlit.app) for your presentation!
