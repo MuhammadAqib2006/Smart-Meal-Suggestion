@@ -1,3 +1,6 @@
+import json
+import urllib.parse
+import urllib.request
 from pathlib import Path
 import joblib
 import numpy as np
@@ -268,41 +271,61 @@ def render_html(markup):
 
 
 HEADER_BANNER_URL = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1400&q=80"
-FALLBACK_DISH_URL = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+FALLBACK_DISH_URL = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80"
 
-DISH_IMAGE_URLS = {
-    "Aloo Gobi with Roti": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
-    "Bhindi with Roti": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
-    "Chai with Toast": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80",
-    "Chana Chaat": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
-    "Chana Pulao": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80",
-    "Chapli Kebab with Naan": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
-    "Chicken Biryani": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
-    "Chicken Karahi with Roti": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
-    "Chicken Shawarma": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80",
-    "Chicken Soup": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
-    "Chicken Tikka with Naan": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
-    "Daal Chawal": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
-    "Dahi Bhallay": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80",
-    "Fruit Chaat": "https://images.unsplash.com/photo-1564093497595-593b96d80180?auto=format&fit=crop&w=800&q=80",
-    "Grilled Chicken Salad": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
-    "Haleem": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
-    "Halwa Puri Channay": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
-    "Khichdi": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
-    "Mixed Vegetables with Roti": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-    "Mutton Pulao": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80",
-    "Nihari with Naan": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
-    "Oats with Fruit": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=800&q=80",
-    "Palak Paneer with Roti": "https://images.unsplash.com/photo-1618449840665-9ed506d73a34?auto=format&fit=crop&w=800&q=80",
-    "Paratha with Omelette": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
-    "Saag with Makki Roti": "https://images.unsplash.com/photo-1618449840665-9ed506d73a34?auto=format&fit=crop&w=800&q=80",
-    "Samosa and Pakora": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
-    "Seekh Kebab Roll": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80",
+# Exact Wikipedia article titles for each of the 27 Pakistani dishes (fetches verified Wikimedia Commons food photos)
+DISH_WIKI_PAGES = {
+    "Aloo Gobi with Roti": "Aloo_gobi",
+    "Bhindi with Roti": "Bhindi_masala",
+    "Chai with Toast": "Masala_chai",
+    "Chana Chaat": "Chaat",
+    "Chana Pulao": "Pilaf",
+    "Chapli Kebab with Naan": "Chapli_kebab",
+    "Chicken Biryani": "Biryani",
+    "Chicken Karahi with Roti": "Chicken_karahi",
+    "Chicken Shawarma": "Shawarma",
+    "Chicken Soup": "Chicken_soup",
+    "Chicken Tikka with Naan": "Chicken_tikka",
+    "Daal Chawal": "Dal_bhat",
+    "Dahi Bhallay": "Dahi_vada",
+    "Fruit Chaat": "Fruit_salad",
+    "Grilled Chicken Salad": "Chicken_salad",
+    "Haleem": "Haleem",
+    "Halwa Puri Channay": "Halwa_poori",
+    "Khichdi": "Khichdi_(dish)",
+    "Mixed Vegetables with Roti": "Sabzi_(dish)",
+    "Mutton Pulao": "Kabuli_pulao",
+    "Nihari with Naan": "Nihari",
+    "Oats with Fruit": "Oatmeal",
+    "Palak Paneer with Roti": "Palak_paneer",
+    "Paratha with Omelette": "Paratha",
+    "Saag with Makki Roti": "Sarson_ka_saag",
+    "Samosa and Pakora": "Samosa",
+    "Seekh Kebab Roll": "Seekh_kebab",
 }
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
 def get_dish_image_url(dish_name):
-    return DISH_IMAGE_URLS.get(dish_name, FALLBACK_DISH_URL)
+    page = DISH_WIKI_PAGES.get(dish_name)
+    if page:
+        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(page)}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "SmartMealSuggestionApp/1.0 (Academic ML Project)"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                thumb = data.get("thumbnail", {}).get("source")
+                if thumb:
+                    return thumb
+                orig = data.get("originalimage", {}).get("source")
+                if orig:
+                    return orig
+        except Exception:
+            pass
+    return FALLBACK_DISH_URL
 
 
 def is_vegetarian_dish(dish_name):
@@ -686,14 +709,32 @@ def inject_theme_css(t):
             color: {t['text_subtle']};
             margin-top: 0.25rem;
         }}
-        /* Culinary Header Banner */
+        /* Culinary Header Banner - forced high-contrast text across all light & dark themes */
         .top-bar-banner {{
             background-size: cover;
             background-position: center;
-            border: 1px solid {t['border']};
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 16px;
-            padding: 1.25rem 1.5rem;
+            padding: 1.35rem 1.6rem;
             margin-bottom: 1rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        }}
+        .top-bar-banner .eyebrow {{
+            color: #FBBF24 !important;
+        }}
+        .top-bar-banner h1.brand-title {{
+            color: #FFFFFF !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }}
+        .top-bar-banner .brand-sub {{
+            color: #E7E0D8 !important;
+        }}
+        .top-bar-banner .status-pill {{
+            background: rgba(15, 23, 42, 0.72) !important;
+            border: 1px solid rgba(251, 191, 36, 0.55) !important;
+            color: #FDE68A !important;
         }}
         .hero-media-grid {{
             display: flex;
