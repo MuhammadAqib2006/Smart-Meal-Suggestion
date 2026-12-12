@@ -365,12 +365,20 @@ def inject_theme_css(t):
         }}
         .block-container {{
             max-width: 1180px;
-            padding-top: 1.4rem;
+            padding-top: 2.4rem;
             padding-bottom: 2.5rem;
             margin: 0 auto;
         }}
         header[data-testid="stHeader"] {{
             background: transparent;
+            pointer-events: none;
+        }}
+        header[data-testid="stHeader"] * {{
+            pointer-events: auto;
+        }}
+        div[data-baseweb="popover"] li,
+        div[data-baseweb="popover"] span {{
+            color: #F1F5F9 !important;
         }}
         /* Ensure native Streamlit labels & text match active theme (light or dark) */
         label, p, span, div[data-testid="stWidgetLabel"] p,
@@ -721,16 +729,14 @@ if "active_strict_veg" not in st.session_state:
 if "active_top_n" not in st.session_state:
     st.session_state["active_top_n"] = 3
 
-# Compact Theme Switcher at top-right so you can preview all 4 themes & revert anytime
-t_spacer, t_picker = st.columns([3.2, 1.3])
-with t_picker:
-    selected_theme_name = st.selectbox(
-        "Theme Preview",
-        list(THEMES.keys()),
-        index=0,
-        label_visibility="collapsed",
-        key="selected_theme_name",
-    )
+# Clean 1-click Theme Switcher bar (always clickable, no dropdown/header overlap)
+selected_theme_name = st.radio(
+    "Theme Preview",
+    list(THEMES.keys()),
+    index=0,
+    horizontal=True,
+    key="selected_theme_name",
+)
 
 T = THEMES[selected_theme_name]
 inject_theme_css(T)
