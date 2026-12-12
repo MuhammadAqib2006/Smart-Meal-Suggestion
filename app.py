@@ -267,6 +267,44 @@ def render_html(markup):
     st.markdown(clean, unsafe_allow_html=True)
 
 
+HEADER_BANNER_URL = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1400&q=80"
+FALLBACK_DISH_URL = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+
+DISH_IMAGE_URLS = {
+    "Aloo Gobi with Roti": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+    "Bhindi with Roti": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+    "Chai with Toast": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80",
+    "Chana Chaat": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
+    "Chana Pulao": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80",
+    "Chapli Kebab with Naan": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+    "Chicken Biryani": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
+    "Chicken Karahi with Roti": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
+    "Chicken Shawarma": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80",
+    "Chicken Soup": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+    "Chicken Tikka with Naan": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+    "Daal Chawal": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+    "Dahi Bhallay": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80",
+    "Fruit Chaat": "https://images.unsplash.com/photo-1564093497595-593b96d80180?auto=format&fit=crop&w=800&q=80",
+    "Grilled Chicken Salad": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+    "Haleem": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
+    "Halwa Puri Channay": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
+    "Khichdi": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
+    "Mixed Vegetables with Roti": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+    "Mutton Pulao": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80",
+    "Nihari with Naan": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+    "Oats with Fruit": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=800&q=80",
+    "Palak Paneer with Roti": "https://images.unsplash.com/photo-1618449840665-9ed506d73a34?auto=format&fit=crop&w=800&q=80",
+    "Paratha with Omelette": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "Saag with Makki Roti": "https://images.unsplash.com/photo-1618449840665-9ed506d73a34?auto=format&fit=crop&w=800&q=80",
+    "Samosa and Pakora": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
+    "Seekh Kebab Roll": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80",
+}
+
+
+def get_dish_image_url(dish_name):
+    return DISH_IMAGE_URLS.get(dish_name, FALLBACK_DISH_URL)
+
+
 def is_vegetarian_dish(dish_name):
     lower = dish_name.lower()
     return not any(word in lower for word in NON_VEG_KEYWORDS)
@@ -648,6 +686,50 @@ def inject_theme_css(t):
             color: {t['text_subtle']};
             margin-top: 0.25rem;
         }}
+        /* Culinary Header Banner */
+        .top-bar-banner {{
+            background-size: cover;
+            background-position: center;
+            border: 1px solid {t['border']};
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+        }}
+        .hero-media-grid {{
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }}
+        .hero-thumb {{
+            width: 195px;
+            height: 128px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid {t['border']};
+            flex-shrink: 0;
+        }}
+        .hero-content {{
+            flex: 1;
+            min-width: 240px;
+        }}
+        .runner-flex {{
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }}
+        .runner-thumb {{
+            width: 64px;
+            height: 46px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid {t['border']};
+            flex-shrink: 0;
+        }}
+        .runner-body {{
+            flex: 1;
+            min-width: 0;
+        }}
         /* Footer */
         .footer-bar {{
             border-top: 1px solid {t['border']};
@@ -743,14 +825,23 @@ inject_theme_css(T)
 
 top5_badge = f"{comp_df.iloc[0]['Top-5 Accuracy']*100:.1f}%" if not comp_df.empty else "90.5%"
 
-# Minimalist Header
+# Culinary Header Banner (uses images/header_banner.png or .jpg if available)
+banner_uri = HEADER_BANNER_URL
+banner_style = (
+    f"background-image: linear-gradient(90deg, rgba(16,12,10,0.90) 0%, rgba(16,12,10,0.68) 100%), url('{banner_uri}');"
+    if banner_uri else ""
+)
+banner_cls = "top-bar top-bar-banner" if banner_uri else "top-bar"
+title_color_inline = "color:#FAF5EF;" if banner_uri else ""
+sub_color_inline = "color:#D6CCC2;" if banner_uri else ""
+
 render_html(
     f"""
-    <div class="top-bar">
+    <div class="{banner_cls}" style="{banner_style}">
         <div>
             <div class="eyebrow">Machine Learning Project &bull; Group 11</div>
-            <h1 class="brand-title">Smart Meal Suggestion System</h1>
-            <div class="brand-sub">Personalized Pakistani meal recommendations powered by {model_name} across 27 dishes.</div>
+            <h1 class="brand-title" style="{title_color_inline}">Smart Meal Suggestion System</h1>
+            <div class="brand-sub" style="{sub_color_inline}">Personalized Pakistani meal recommendations powered by {model_name} across 27 dishes.</div>
         </div>
         <div class="status-pill">{model_name} &bull; {top5_badge} Top-5 Accuracy</div>
     </div>
@@ -886,29 +977,37 @@ with tab_finder:
     diet_tag = "Vegetarian" if is_vegetarian_dish(hero_dish) else "Non-Vegetarian"
     ramadan_badge = '<span class="ctx-badge ctx-badge-amber">Ramadan Mode</span>' if user_profile["is_ramadan"] else ""
 
+    hero_img_uri = get_dish_image_url(hero_dish)
+    hero_img_html = f'<img class="hero-thumb" src="{hero_img_uri}" alt="{hero_dish}"/>' if hero_img_uri else ""
+
     with right_col:
         render_html(
             f"""
             <div class="hero-card">
-                <div class="hero-top">
-                    <div>
-                        <div class="hero-kicker">Best Match for Your Profile</div>
-                        <div class="hero-dish">{hero_dish}</div>
+                <div class="hero-media-grid">
+                    {hero_img_html}
+                    <div class="hero-content">
+                        <div class="hero-top">
+                            <div>
+                                <div class="hero-kicker">Best Match for Your Profile</div>
+                                <div class="hero-dish">{hero_dish}</div>
+                            </div>
+                            <div class="hero-score-wrap">
+                                <div class="hero-score">{hero_conf:.1f}%</div>
+                                <div class="hero-score-lbl">Confidence</div>
+                            </div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill-hero" style="width:{hero_bar_w}%;"></div>
+                        </div>
+                        <div class="badge-row">
+                            <span class="ctx-badge ctx-badge-green">{budget_badge}</span>
+                            <span class="ctx-badge">{meal_time}</span>
+                            <span class="ctx-badge">{season} &bull; {city}</span>
+                            <span class="ctx-badge">{diet_tag}</span>
+                            <span class="ctx-badge">{spice_pref} Spice</span>{ramadan_badge}
+                        </div>
                     </div>
-                    <div class="hero-score-wrap">
-                        <div class="hero-score">{hero_conf:.1f}%</div>
-                        <div class="hero-score-lbl">Confidence</div>
-                    </div>
-                </div>
-                <div class="bar-track">
-                    <div class="bar-fill-hero" style="width:{hero_bar_w}%;"></div>
-                </div>
-                <div class="badge-row">
-                    <span class="ctx-badge ctx-badge-green">{budget_badge}</span>
-                    <span class="ctx-badge">{meal_time}</span>
-                    <span class="ctx-badge">{season} &bull; {city}</span>
-                    <span class="ctx-badge">{diet_tag}</span>
-                    <span class="ctx-badge">{spice_pref} Spice</span>{ramadan_badge}
                 </div>
             </div>
             """
@@ -930,19 +1029,26 @@ with tab_finder:
         r_cols = st.columns(2)
         for i, (_, row) in enumerate(runners.iterrows()):
             w_pct = max(4.0, min(100.0, float(row["Confidence"])))
+            r_uri = get_dish_image_url(row["Dish"])
+            r_img_html = f'<img class="runner-thumb" src="{r_uri}" alt="{row["Dish"]}"/>' if r_uri else ""
             with r_cols[i % 2]:
                 render_html(
                     f"""
                     <div class="runner-card">
-                        <div class="runner-head">
-                            <div>
-                                <div class="runner-rank">Option #{int(row['Rank'])}</div>
-                                <div class="runner-dish">{row['Dish']}</div>
+                        <div class="runner-flex">
+                            {r_img_html}
+                            <div class="runner-body">
+                                <div class="runner-head">
+                                    <div>
+                                        <div class="runner-rank">Option #{int(row['Rank'])}</div>
+                                        <div class="runner-dish">{row['Dish']}</div>
+                                    </div>
+                                    <div class="runner-pct">{row['Confidence']:.1f}%</div>
+                                </div>
+                                <div class="bar-track-sm">
+                                    <div class="bar-fill-sm" style="width:{w_pct}%;"></div>
+                                </div>
                             </div>
-                            <div class="runner-pct">{row['Confidence']:.1f}%</div>
-                        </div>
-                        <div class="bar-track-sm">
-                            <div class="bar-fill-sm" style="width:{w_pct}%;"></div>
                         </div>
                     </div>
                     """
