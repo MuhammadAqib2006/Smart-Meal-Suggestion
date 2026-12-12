@@ -42,163 +42,44 @@ PRESETS = {
     },
 }
 
-THEMES = {
-    "Spiced Charcoal (Desi Bistro)": {
-        "is_dark": True,
-        "app_bg": "radial-gradient(circle at 12% 0%, #281C16 0%, #16110E 55%)",
-        "surface": "#211915",
-        "card_bg": "linear-gradient(145deg, rgba(42, 31, 25, 0.96) 0%, rgba(28, 21, 17, 0.98) 100%)",
-        "card_alt": "rgba(33, 25, 21, 0.92)",
-        "border": "rgba(250, 245, 239, 0.10)",
-        "hero_border": "rgba(217, 93, 57, 0.48)",
-        "text": "#FAF5EF",
-        "text_muted": "#C2B5A8",
-        "text_subtle": "#8C7D70",
-        "primary": "#D95D39",      # Tandoori Terracotta
-        "secondary": "#EAB308",    # Saffron Gold
-        "accent_green": "#65A30D", # Fresh Coriander
-        "pill_bg": "rgba(234, 179, 8, 0.14)",
-        "pill_border": "rgba(234, 179, 8, 0.35)",
-        "pill_text": "#FDE047",
-        "badge_bg": "rgba(250, 245, 239, 0.07)",
-        "badge_border": "rgba(250, 245, 239, 0.14)",
-        "badge_text": "#EFE6DC",
-        "green_badge_bg": "rgba(101, 163, 13, 0.16)",
-        "green_badge_border": "rgba(101, 163, 13, 0.38)",
-        "green_badge_text": "#BEF264",
-        "amber_badge_bg": "rgba(217, 93, 57, 0.18)",
-        "amber_badge_border": "rgba(217, 93, 57, 0.42)",
-        "amber_badge_text": "#FDBA74",
-        "track_bg": "rgba(250, 245, 239, 0.10)",
-        "grid_color": "rgba(250, 245, 239, 0.08)",
-        "chart_font": "#E7DDD2",
-        "chart_bar_hero": "#D95D39",
-        "chart_bar_alt": "#EAB308",
-        "chart_top1": "#D95D39",
-        "chart_top3": "#65A30D",
-        "chart_top5": "#EAB308",
-        "fi_high": "#D95D39",
-        "fi_mid": "#EAB308",
-        "fi_low": "#6B5D52",
-        "shadow": "0 14px 34px rgba(0, 0, 0, 0.42)",
-    },
-    "Fresh Herb & Olive (Diet & Nutrition)": {
-        "is_dark": False,
-        "app_bg": "linear-gradient(180deg, #F7F5F0 0%, #F1EFE8 100%)",
-        "surface": "#FFFFFF",
-        "card_bg": "linear-gradient(145deg, #FFFFFF 0%, #F8FAF7 100%)",
-        "card_alt": "#FFFFFF",
-        "border": "#E2E6DF",
-        "hero_border": "#2E6F40",
-        "text": "#1E2620",
-        "text_muted": "#526055",
-        "text_subtle": "#78867B",
-        "primary": "#2E6F40",      # Fresh Herb Green
-        "secondary": "#C27803",    # Warm Turmeric
-        "accent_green": "#2E6F40",
-        "pill_bg": "#E9F3EC",
-        "pill_border": "#B8D8C1",
-        "pill_text": "#1F512D",
-        "badge_bg": "#F3F5F1",
-        "badge_border": "#DCE2D8",
-        "badge_text": "#2F3E33",
-        "green_badge_bg": "#E9F3EC",
-        "green_badge_border": "#B8D8C1",
-        "green_badge_text": "#1F512D",
-        "amber_badge_bg": "#FEF3C7",
-        "amber_badge_border": "#FCD34D",
-        "amber_badge_text": "#92400E",
-        "track_bg": "#E6EAE3",
-        "grid_color": "#E6EAE3",
-        "chart_font": "#1E2620",
-        "chart_bar_hero": "#2E6F40",
-        "chart_bar_alt": "#689F77",
-        "chart_top1": "#2E6F40",
-        "chart_top3": "#689F77",
-        "chart_top5": "#C27803",
-        "fi_high": "#C27803",
-        "fi_mid": "#2E6F40",
-        "fi_low": "#CBD5C9",
-        "shadow": "0 8px 24px rgba(30, 38, 32, 0.06)",
-    },
-    "Saffron & Clay (Pakistani Culinary)": {
-        "is_dark": False,
-        "app_bg": "linear-gradient(180deg, #FBF7F0 0%, #F4ECE1 100%)",
-        "surface": "#FFFFFF",
-        "card_bg": "linear-gradient(145deg, #FFFFFF 0%, #FDF9F3 100%)",
-        "card_alt": "#FFFFFF",
-        "border": "#E6DCD0",
-        "hero_border": "#B84A27",
-        "text": "#2C1E16",
-        "text_muted": "#665448",
-        "text_subtle": "#8C7A6B",
-        "primary": "#B84A27",      # Terracotta Clay
-        "secondary": "#2D5A43",    # Cardamom Green
-        "accent_green": "#2D5A43",
-        "pill_bg": "#F5EAE4",
-        "pill_border": "#E2C3B5",
-        "pill_text": "#8C3317",
-        "badge_bg": "#F7F1E9",
-        "badge_border": "#E5D8C9",
-        "badge_text": "#423025",
-        "green_badge_bg": "#E9F2ED",
-        "green_badge_border": "#BBD4C7",
-        "green_badge_text": "#1E4632",
-        "amber_badge_bg": "#FBEAE3",
-        "amber_badge_border": "#E5B5A2",
-        "amber_badge_text": "#9A3819",
-        "track_bg": "#EBE2D7",
-        "grid_color": "#EAE0D5",
-        "chart_font": "#2C1E16",
-        "chart_bar_hero": "#B84A27",
-        "chart_bar_alt": "#2D5A43",
-        "chart_top1": "#2D5A43",
-        "chart_top3": "#6D947E",
-        "chart_top5": "#B84A27",
-        "fi_high": "#B84A27",
-        "fi_mid": "#2D5A43",
-        "fi_low": "#D6C9BC",
-        "shadow": "0 8px 24px rgba(44, 30, 22, 0.06)",
-    },
-    "Dark Bistro (Original Backup)": {
-        "is_dark": True,
-        "app_bg": "radial-gradient(circle at 12% 0%, #15222E 0%, #0B0F14 52%)",
-        "surface": "#131A22",
-        "card_bg": "linear-gradient(145deg, rgba(22, 32, 43, 0.95) 0%, rgba(15, 23, 32, 0.98) 100%)",
-        "card_alt": "rgba(19, 26, 34, 0.90)",
-        "border": "rgba(255, 255, 255, 0.08)",
-        "hero_border": "rgba(245, 158, 11, 0.35)",
-        "text": "#F1F5F9",
-        "text_muted": "#94A3B8",
-        "text_subtle": "#64748B",
-        "primary": "#F59E0B",
-        "secondary": "#10B981",
-        "accent_green": "#10B981",
-        "pill_bg": "rgba(16, 185, 129, 0.12)",
-        "pill_border": "rgba(16, 185, 129, 0.32)",
-        "pill_text": "#6EE7B7",
-        "badge_bg": "rgba(255, 255, 255, 0.06)",
-        "badge_border": "rgba(255, 255, 255, 0.10)",
-        "badge_text": "#CBD5E1",
-        "green_badge_bg": "rgba(16, 185, 129, 0.14)",
-        "green_badge_border": "rgba(16, 185, 129, 0.34)",
-        "green_badge_text": "#6EE7B7",
-        "amber_badge_bg": "rgba(245, 158, 11, 0.14)",
-        "amber_badge_border": "rgba(245, 158, 11, 0.34)",
-        "amber_badge_text": "#FCD34D",
-        "track_bg": "rgba(255, 255, 255, 0.08)",
-        "grid_color": "rgba(255, 255, 255, 0.07)",
-        "chart_font": "#CBD5E1",
-        "chart_bar_hero": "#F59E0B",
-        "chart_bar_alt": "#10B981",
-        "chart_top1": "#3B82F6",
-        "chart_top3": "#10B981",
-        "chart_top5": "#F59E0B",
-        "fi_high": "#F59E0B",
-        "fi_mid": "#10B981",
-        "fi_low": "#475569",
-        "shadow": "0 14px 34px rgba(0, 0, 0, 0.35)",
-    },
+# Locked Final Theme: Dark Bistro
+T = {
+    "app_bg": "radial-gradient(circle at 12% 0%, #15222E 0%, #0B0F14 52%)",
+    "surface": "#131A22",
+    "card_bg": "linear-gradient(145deg, rgba(22, 32, 43, 0.95) 0%, rgba(15, 23, 32, 0.98) 100%)",
+    "card_alt": "rgba(19, 26, 34, 0.90)",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "hero_border": "rgba(245, 158, 11, 0.35)",
+    "text": "#F1F5F9",
+    "text_muted": "#94A3B8",
+    "text_subtle": "#64748B",
+    "primary": "#F59E0B",
+    "secondary": "#10B981",
+    "accent_green": "#10B981",
+    "pill_bg": "rgba(16, 185, 129, 0.12)",
+    "pill_border": "rgba(16, 185, 129, 0.32)",
+    "pill_text": "#6EE7B7",
+    "badge_bg": "rgba(255, 255, 255, 0.06)",
+    "badge_border": "rgba(255, 255, 255, 0.10)",
+    "badge_text": "#CBD5E1",
+    "green_badge_bg": "rgba(16, 185, 129, 0.14)",
+    "green_badge_border": "rgba(16, 185, 129, 0.34)",
+    "green_badge_text": "#6EE7B7",
+    "amber_badge_bg": "rgba(245, 158, 11, 0.14)",
+    "amber_badge_border": "rgba(245, 158, 11, 0.34)",
+    "amber_badge_text": "#FCD34D",
+    "track_bg": "rgba(255, 255, 255, 0.08)",
+    "grid_color": "rgba(255, 255, 255, 0.07)",
+    "chart_font": "#CBD5E1",
+    "chart_bar_hero": "#F59E0B",
+    "chart_bar_alt": "#10B981",
+    "chart_top1": "#3B82F6",
+    "chart_top3": "#10B981",
+    "chart_top5": "#F59E0B",
+    "fi_high": "#F59E0B",
+    "fi_mid": "#10B981",
+    "fi_low": "#475569",
+    "shadow": "0 14px 34px rgba(0, 0, 0, 0.35)",
 }
 
 st.set_page_config(
@@ -273,12 +154,12 @@ def render_html(markup):
 HEADER_BANNER_URL = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1400&q=80"
 FALLBACK_DISH_URL = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80"
 
-# Exact Wikipedia article titles for each of the 27 Pakistani dishes (fetches verified Wikimedia Commons food photos)
+# Verified Wikipedia article titles for accurate dish photography across all 27 Pakistani dishes
 DISH_WIKI_PAGES = {
     "Aloo Gobi with Roti": "Aloo_gobi",
     "Bhindi with Roti": "Bhindi_masala",
     "Chai with Toast": "Masala_chai",
-    "Chana Chaat": "Chaat",
+    "Chana Chaat": "Chana_masala",
     "Chana Pulao": "Pilaf",
     "Chapli Kebab with Naan": "Chapli_kebab",
     "Chicken Biryani": "Biryani",
@@ -293,7 +174,7 @@ DISH_WIKI_PAGES = {
     "Haleem": "Haleem",
     "Halwa Puri Channay": "Halwa_poori",
     "Khichdi": "Khichdi_(dish)",
-    "Mixed Vegetables with Roti": "Sabzi_(dish)",
+    "Mixed Vegetables with Roti": "Mixed_vegetable_curry",
     "Mutton Pulao": "Kabuli_pulao",
     "Nihari with Naan": "Nihari",
     "Oats with Fruit": "Oatmeal",
@@ -409,408 +290,368 @@ def apply_preset(preset_name):
     }
 
 
-def inject_theme_css(t):
-    widget_bg = t["surface"]
-    widget_text = t["text"]
-    widget_border = t["border"]
-    btn_bg = "rgba(255, 255, 255, 0.05)" if t["is_dark"] else "#FFFFFF"
-    btn_text = t["text"]
-    primary_btn_text = "#FFFFFF" if not t["is_dark"] or t["primary"] == "#D95D39" else "#0B0F14"
-
-    st.markdown(
-        f"""
-        <style>
-        .stApp {{
-            background: {t['app_bg']};
-            color: {t['text']};
-        }}
-        .block-container {{
-            max-width: 1180px;
-            padding-top: 2.4rem;
-            padding-bottom: 2.5rem;
-            margin: 0 auto;
-        }}
-        header[data-testid="stHeader"] {{
-            background: transparent;
-            pointer-events: none;
-        }}
-        header[data-testid="stHeader"] * {{
-            pointer-events: auto;
-        }}
-        div[data-baseweb="popover"] li,
-        div[data-baseweb="popover"] span {{
-            color: #F1F5F9 !important;
-        }}
-        /* Ensure native Streamlit labels & text match active theme (light or dark) */
-        label, p, span, div[data-testid="stWidgetLabel"] p,
-        div[data-testid="stMarkdownContainer"] p,
-        div[data-testid="stMarkdownContainer"] li {{
-            color: {t['text']};
-        }}
-        div[data-baseweb="select"] > div,
-        div[data-testid="stExpander"] {{
-            background-color: {widget_bg} !important;
-            border-color: {widget_border} !important;
-            color: {widget_text} !important;
-            border-radius: 10px;
-        }}
-        div[data-baseweb="select"] span,
-        div[data-baseweb="select"] input {{
-            color: {widget_text} !important;
-        }}
-        div[data-testid="stExpander"] summary {{
-            color: {widget_text} !important;
-        }}
-        /* Header bar */
-        .top-bar {{
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding-bottom: 1rem;
-            margin-bottom: 0.75rem;
-            border-bottom: 1px solid {t['border']};
-        }}
-        .eyebrow {{
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: {t['primary']};
-            margin-bottom: 0.2rem;
-        }}
-        .brand-title {{
-            font-size: 1.95rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            color: {t['text']};
-            margin: 0;
-            line-height: 1.15;
-        }}
-        .brand-sub {{
-            font-size: 0.9rem;
-            color: {t['text_muted']};
-            margin-top: 0.25rem;
-        }}
-        .status-pill {{
-            background: {t['pill_bg']};
-            border: 1px solid {t['pill_border']};
-            color: {t['pill_text']};
-            font-size: 0.78rem;
-            font-weight: 600;
-            padding: 0.4rem 0.85rem;
-            border-radius: 999px;
-            white-space: nowrap;
-        }}
-        /* Tabs styling */
-        div[data-testid="stTabs"] button[data-baseweb="tab"] {{
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: {t['text_muted']};
-            padding: 0.55rem 1.2rem;
-        }}
-        div[data-testid="stTabs"] button[aria-selected="true"] {{
-            color: {t['text']} !important;
-        }}
-        div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{
-            background-color: {t['primary']} !important;
-        }}
-        /* Control panel */
-        .panel-label {{
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: {t['text_muted']};
-            margin-bottom: 0.5rem;
-        }}
-        /* Hero Dish Spotlight Card */
-        .hero-card {{
-            background: {t['card_bg']};
-            border: 1px solid {t['hero_border']};
-            border-radius: 16px;
-            padding: 1.45rem 1.55rem;
-            box-shadow: {t['shadow']};
-            margin-bottom: 0.95rem;
-        }}
-        .hero-top {{
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-        }}
-        .hero-kicker {{
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: {t['primary']};
-            margin-bottom: 0.3rem;
-        }}
-        .hero-dish {{
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: {t['text']};
-            letter-spacing: -0.02em;
-            line-height: 1.18;
-        }}
-        .hero-score-wrap {{
-            text-align: right;
-            flex-shrink: 0;
-        }}
-        .hero-score {{
-            font-size: 2rem;
-            font-weight: 800;
-            color: {t['primary']};
-            line-height: 1;
-        }}
-        .hero-score-lbl {{
-            font-size: 0.72rem;
-            color: {t['text_muted']};
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-top: 0.25rem;
-        }}
-        .bar-track {{
-            width: 100%;
-            height: 7px;
-            background: {t['track_bg']};
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 1rem 0 0.9rem 0;
-        }}
-        .bar-fill-hero {{
-            height: 100%;
-            background: linear-gradient(90deg, {t['primary']} 0%, {t['secondary']} 100%);
-            border-radius: 999px;
-        }}
-        .badge-row {{
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }}
-        .ctx-badge {{
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 0.26rem 0.65rem;
-            border-radius: 999px;
-            background: {t['badge_bg']};
-            border: 1px solid {t['badge_border']};
-            color: {t['badge_text']};
-        }}
-        .ctx-badge-green {{
-            background: {t['green_badge_bg']};
-            border: 1px solid {t['green_badge_border']};
-            color: {t['green_badge_text']};
-        }}
-        .ctx-badge-amber {{
-            background: {t['amber_badge_bg']};
-            border: 1px solid {t['amber_badge_border']};
-            color: {t['amber_badge_text']};
-        }}
-        /* Why This Meal box */
-        .why-box {{
-            background: {t['card_alt']};
-            border: 1px solid {t['border']};
-            border-left: 3px solid {t['accent_green']};
-            border-radius: 12px;
-            padding: 0.95rem 1.15rem;
-            margin-bottom: 0.95rem;
-        }}
-        .why-title {{
-            font-size: 0.76rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: {t['accent_green']};
-            margin-bottom: 0.45rem;
-        }}
-        .why-item {{
-            font-size: 0.88rem;
-            color: {t['text_muted']};
-            line-height: 1.5;
-            margin-bottom: 0.22rem;
-        }}
-        .why-item strong {{
-            color: {t['text']};
-        }}
-        /* Runner-up compact cards */
-        .runner-card {{
-            background: {t['card_alt']};
-            border: 1px solid {t['border']};
-            border-radius: 12px;
-            padding: 0.85rem 1rem;
-            margin-bottom: 0.6rem;
-        }}
-        .runner-head {{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-        }}
-        .runner-rank {{
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: {t['text_subtle']};
-        }}
-        .runner-dish {{
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: {t['text']};
-            margin-top: 0.12rem;
-        }}
-        .runner-pct {{
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: {t['accent_green']};
-            white-space: nowrap;
-        }}
-        .bar-track-sm {{
-            width: 100%;
-            height: 4px;
-            background: {t['track_bg']};
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 0.55rem;
-        }}
-        .bar-fill-sm {{
-            height: 100%;
-            background: {t['accent_green']};
-            border-radius: 999px;
-        }}
-        /* Benchmark KPI Cards */
-        .kpi-card {{
-            background: {t['card_alt']};
-            border: 1px solid {t['border']};
-            border-radius: 12px;
-            padding: 1rem 1.15rem;
-        }}
-        .kpi-lbl {{
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.09em;
-            color: {t['text_muted']};
-        }}
-        .kpi-val {{
-            font-size: 1.65rem;
-            font-weight: 800;
-            color: {t['text']};
-            margin-top: 0.25rem;
-            line-height: 1.1;
-        }}
-        .kpi-val-amber {{ color: {t['primary']}; }}
-        .kpi-val-green {{ color: {t['accent_green']}; }}
-        .kpi-sub {{
-            font-size: 0.78rem;
-            color: {t['text_subtle']};
-            margin-top: 0.25rem;
-        }}
-        /* Culinary Header Banner - forced high-contrast text across all light & dark themes */
-        .top-bar-banner {{
-            background-size: cover;
-            background-position: center;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 16px;
-            padding: 1.35rem 1.6rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-        }}
-        .top-bar-banner .eyebrow {{
-            color: #FBBF24 !important;
-        }}
-        .top-bar-banner h1.brand-title {{
-            color: #FFFFFF !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-        }}
-        .top-bar-banner .brand-sub {{
-            color: #E7E0D8 !important;
-        }}
-        .top-bar-banner .status-pill {{
-            background: rgba(15, 23, 42, 0.72) !important;
-            border: 1px solid rgba(251, 191, 36, 0.55) !important;
-            color: #FDE68A !important;
-        }}
-        .hero-media-grid {{
-            display: flex;
-            gap: 1.25rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }}
-        .hero-thumb {{
-            width: 195px;
-            height: 128px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 1px solid {t['border']};
-            flex-shrink: 0;
-        }}
-        .hero-content {{
-            flex: 1;
-            min-width: 240px;
-        }}
-        .runner-flex {{
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }}
-        .runner-thumb {{
-            width: 64px;
-            height: 46px;
-            border-radius: 8px;
-            object-fit: cover;
-            border: 1px solid {t['border']};
-            flex-shrink: 0;
-        }}
-        .runner-body {{
-            flex: 1;
-            min-width: 0;
-        }}
-        /* Footer */
-        .footer-bar {{
-            border-top: 1px solid {t['border']};
-            margin-top: 2rem;
-            padding-top: 0.9rem;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-            color: {t['text_subtle']};
-        }}
-        /* Preset buttons */
-        div.stButton > button {{
-            background: {btn_bg};
-            border: 1px solid {t['border']};
-            color: {btn_text};
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.35rem 0.6rem;
-            transition: all 0.15s ease;
-        }}
-        div.stButton > button:hover {{
-            border-color: {t['primary']};
-            color: {t['primary']};
-        }}
-        /* Primary form submit button */
-        div[data-testid="stFormSubmitButton"] > button {{
-            background-color: {t['primary']} !important;
-            border-color: {t['primary']} !important;
-            color: {primary_btn_text} !important;
-            font-weight: 700 !important;
-            border-radius: 10px !important;
-        }}
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
+st.markdown(
+    f"""
+    <style>
+    .stApp {{
+        background: {T['app_bg']};
+        color: {T['text']};
+    }}
+    .block-container {{
+        max-width: 1180px;
+        padding-top: 2.0rem;
+        padding-bottom: 2.5rem;
+        margin: 0 auto;
+    }}
+    header[data-testid="stHeader"] {{
+        background: transparent;
+        pointer-events: none;
+    }}
+    header[data-testid="stHeader"] * {{
+        pointer-events: auto;
+    }}
+    label, p, span, div[data-testid="stWidgetLabel"] p,
+    div[data-testid="stMarkdownContainer"] p,
+    div[data-testid="stMarkdownContainer"] li {{
+        color: {T['text']};
+    }}
+    div[data-baseweb="select"] > div,
+    div[data-testid="stExpander"] {{
+        background-color: {T['surface']} !important;
+        border-color: {T['border']} !important;
+        color: {T['text']} !important;
+        border-radius: 10px;
+    }}
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {{
+        color: {T['text']} !important;
+    }}
+    div[data-testid="stExpander"] summary {{
+        color: {T['text']} !important;
+    }}
+    .top-bar {{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid {T['border']};
+    }}
+    .top-bar-banner {{
+        background-size: cover;
+        background-position: center;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        padding: 1.35rem 1.6rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }}
+    .top-bar-banner .eyebrow {{
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #FBBF24 !important;
+        margin-bottom: 0.2rem;
+    }}
+    .top-bar-banner h1.brand-title {{
+        font-size: 1.95rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.15;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }}
+    .top-bar-banner .brand-sub {{
+        font-size: 0.9rem;
+        color: #E7E0D8 !important;
+        margin-top: 0.25rem;
+    }}
+    .top-bar-banner .status-pill {{
+        background: rgba(15, 23, 42, 0.75) !important;
+        border: 1px solid rgba(16, 185, 129, 0.45) !important;
+        color: #6EE7B7 !important;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }}
+    div[data-testid="stTabs"] button[data-baseweb="tab"] {{
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: {T['text_muted']};
+        padding: 0.55rem 1.2rem;
+    }}
+    div[data-testid="stTabs"] button[aria-selected="true"] {{
+        color: {T['text']} !important;
+    }}
+    div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{
+        background-color: {T['primary']} !important;
+    }}
+    .panel-label {{
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: {T['text_muted']};
+        margin-bottom: 0.5rem;
+    }}
+    .hero-card {{
+        background: {T['card_bg']};
+        border: 1px solid {T['hero_border']};
+        border-radius: 16px;
+        padding: 1.45rem 1.55rem;
+        box-shadow: {T['shadow']};
+        margin-bottom: 0.95rem;
+    }}
+    .hero-media-grid {{
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }}
+    .hero-thumb {{
+        width: 195px;
+        height: 128px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid {T['border']};
+        flex-shrink: 0;
+    }}
+    .hero-content {{
+        flex: 1;
+        min-width: 240px;
+    }}
+    .hero-top {{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+    }}
+    .hero-kicker {{
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: {T['primary']};
+        margin-bottom: 0.3rem;
+    }}
+    .hero-dish {{
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: {T['text']};
+        letter-spacing: -0.02em;
+        line-height: 1.18;
+    }}
+    .hero-score-wrap {{
+        text-align: right;
+        flex-shrink: 0;
+    }}
+    .hero-score {{
+        font-size: 2rem;
+        font-weight: 800;
+        color: {T['primary']};
+        line-height: 1;
+    }}
+    .hero-score-lbl {{
+        font-size: 0.72rem;
+        color: {T['text_muted']};
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 0.25rem;
+    }}
+    .bar-track {{
+        width: 100%;
+        height: 7px;
+        background: {T['track_bg']};
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 1rem 0 0.9rem 0;
+    }}
+    .bar-fill-hero {{
+        height: 100%;
+        background: linear-gradient(90deg, {T['primary']} 0%, {T['secondary']} 100%);
+        border-radius: 999px;
+    }}
+    .badge-row {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }}
+    .ctx-badge {{
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.26rem 0.65rem;
+        border-radius: 999px;
+        background: {T['badge_bg']};
+        border: 1px solid {T['badge_border']};
+        color: {T['badge_text']};
+    }}
+    .ctx-badge-green {{
+        background: {T['green_badge_bg']};
+        border: 1px solid {T['green_badge_border']};
+        color: {T['green_badge_text']};
+    }}
+    .ctx-badge-amber {{
+        background: {T['amber_badge_bg']};
+        border: 1px solid {T['amber_badge_border']};
+        color: {T['amber_badge_text']};
+    }}
+    .why-box {{
+        background: {T['card_alt']};
+        border: 1px solid {T['border']};
+        border-left: 3px solid {T['accent_green']};
+        border-radius: 12px;
+        padding: 0.95rem 1.15rem;
+        margin-bottom: 0.95rem;
+    }}
+    .why-title {{
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: {T['accent_green']};
+        margin-bottom: 0.45rem;
+    }}
+    .why-item {{
+        font-size: 0.88rem;
+        color: {T['text_muted']};
+        line-height: 1.5;
+        margin-bottom: 0.22rem;
+    }}
+    .why-item strong {{
+        color: {T['text']};
+    }}
+    .runner-card {{
+        background: {T['card_alt']};
+        border: 1px solid {T['border']};
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.6rem;
+    }}
+    .runner-flex {{
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+    }}
+    .runner-thumb {{
+        width: 64px;
+        height: 46px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid {T['border']};
+        flex-shrink: 0;
+    }}
+    .runner-body {{
+        flex: 1;
+        min-width: 0;
+    }}
+    .runner-head {{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+    }}
+    .runner-rank {{
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: {T['text_subtle']};
+    }}
+    .runner-dish {{
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: {T['text']};
+        margin-top: 0.12rem;
+    }}
+    .runner-pct {{
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: {T['accent_green']};
+        white-space: nowrap;
+    }}
+    .bar-track-sm {{
+        width: 100%;
+        height: 4px;
+        background: {T['track_bg']};
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 0.55rem;
+    }}
+    .bar-fill-sm {{
+        height: 100%;
+        background: {T['accent_green']};
+        border-radius: 999px;
+    }}
+    .kpi-card {{
+        background: {T['card_alt']};
+        border: 1px solid {T['border']};
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+    }}
+    .kpi-lbl {{
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: {T['text_muted']};
+    }}
+    .kpi-val {{
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: {T['text']};
+        margin-top: 0.25rem;
+        line-height: 1.1;
+    }}
+    .kpi-val-amber {{ color: {T['primary']}; }}
+    .kpi-val-green {{ color: {T['accent_green']}; }}
+    .kpi-sub {{
+        font-size: 0.78rem;
+        color: {T['text_subtle']};
+        margin-top: 0.25rem;
+    }}
+    .footer-bar {{
+        border-top: 1px solid {T['border']};
+        margin-top: 2rem;
+        padding-top: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: {T['text_subtle']};
+    }}
+    div.stButton > button {{
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid {T['border']};
+        color: {T['text']};
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.35rem 0.6rem;
+        transition: all 0.15s ease;
+    }}
+    div.stButton > button:hover {{
+        border-color: {T['primary']};
+        color: {T['primary']};
+    }}
+    div[data-testid="stFormSubmitButton"] > button {{
+        background-color: {T['primary']} !important;
+        border-color: {T['primary']} !important;
+        color: #0B0F14 !important;
+        font-weight: 700 !important;
+        border-radius: 10px !important;
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Load resources
 df = load_dataset()
@@ -852,37 +693,19 @@ if "active_strict_veg" not in st.session_state:
 if "active_top_n" not in st.session_state:
     st.session_state["active_top_n"] = 3
 
-# Clean 1-click Theme Switcher bar (always clickable, no dropdown/header overlap)
-selected_theme_name = st.radio(
-    "Theme Preview",
-    list(THEMES.keys()),
-    index=0,
-    horizontal=True,
-    key="selected_theme_name",
-)
-
-T = THEMES[selected_theme_name]
-inject_theme_css(T)
-
 top5_badge = f"{comp_df.iloc[0]['Top-5 Accuracy']*100:.1f}%" if not comp_df.empty else "90.5%"
 
-# Culinary Header Banner (uses images/header_banner.png or .jpg if available)
-banner_uri = HEADER_BANNER_URL
 banner_style = (
-    f"background-image: linear-gradient(90deg, rgba(16,12,10,0.90) 0%, rgba(16,12,10,0.68) 100%), url('{banner_uri}');"
-    if banner_uri else ""
+    f"background-image: linear-gradient(90deg, rgba(11,15,20,0.92) 0%, rgba(11,15,20,0.72) 100%), url('{HEADER_BANNER_URL}');"
 )
-banner_cls = "top-bar top-bar-banner" if banner_uri else "top-bar"
-title_color_inline = "color:#FAF5EF;" if banner_uri else ""
-sub_color_inline = "color:#D6CCC2;" if banner_uri else ""
 
 render_html(
     f"""
-    <div class="{banner_cls}" style="{banner_style}">
+    <div class="top-bar top-bar-banner" style="{banner_style}">
         <div>
             <div class="eyebrow">Machine Learning Project &bull; Group 11</div>
-            <h1 class="brand-title" style="{title_color_inline}">Smart Meal Suggestion System</h1>
-            <div class="brand-sub" style="{sub_color_inline}">Personalized Pakistani meal recommendations powered by {model_name} across 27 dishes.</div>
+            <h1 class="brand-title">Smart Meal Suggestion System</h1>
+            <div class="brand-sub">Personalized Pakistani meal recommendations powered by {model_name} across 27 dishes.</div>
         </div>
         <div class="status-pill">{model_name} &bull; {top5_badge} Top-5 Accuracy</div>
     </div>
